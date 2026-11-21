@@ -23,12 +23,19 @@
   <EntityRelationship Name="team_vn_lead" />
   <EntityRelationship Name="team_vn_opportunity" />
   <EntityRelationship Name="team_vn_opportunityline" />
+  <EntityRelationship Name="TransactionCurrency_vn_ApprovalRequest" />
   <EntityRelationship Name="TransactionCurrency_vn_Lead" />
   <EntityRelationship Name="TransactionCurrency_vn_Opportunity" />
+  <EntityRelationship Name="TransactionCurrency_vn_OpportunityLine" />
+  <EntityRelationship Name="TransactionCurrency_vn_Product" />
   <EntityRelationship Name="user_vn_approvalrequest" />
   <EntityRelationship Name="user_vn_lead" />
   <EntityRelationship Name="user_vn_opportunity" />
   <EntityRelationship Name="user_vn_opportunityline" />
+  <EntityRelationship Name="vn_approvalrequest_approver_systemuser" />
+  <EntityRelationship Name="vn_approvalrequest_dealowner_systemuser" />
+  <EntityRelationship Name="vn_approvalrequest_opportunity_vn_opportunity" />
+  <EntityRelationship Name="vn_approvalrequest_responder_systemuser" />
   <EntityRelationship Name="vn_lead_account_account" />
   <EntityRelationship Name="vn_lead_contact_contact" />
   <EntityRelationship Name="vn_lead_duplicateof_vn_lead" />
@@ -37,4 +44,6 @@
   <EntityRelationship Name="vn_opportunity_currentapproval_vn_approvalrequest" />
   <EntityRelationship Name="vn_opportunity_originatinglead_vn_lead" />
   <EntityRelationship Name="vn_opportunity_primarycontact_contact" />
+  <EntityRelationship Name="vn_opportunityline_opportunity_vn_opportunity" />
+  <EntityRelationship Name="vn_opportunityline_product_vn_product" />
 </EntityRelationships>

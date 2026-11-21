@@ -84,6 +84,8 @@
     <RootComponents>
       <RootComponent type="1" schemaName="account" behavior="1" />
       <RootComponent type="1" schemaName="contact" behavior="1" />
+      <RootComponent type="1" schemaName="systemuser" behavior="1" />
+      <RootComponent type="1" schemaName="task" behavior="1" />
       <RootComponent type="1" schemaName="vn_approvalrequest" behavior="0" />
       <RootComponent type="1" schemaName="vn_lead" behavior="0" />
       <RootComponent type="1" schemaName="vn_opportunity" behavior="0" />
@@ -92,12 +94,8 @@
     </RootComponents>
     <MissingDependencies>
       <MissingDependency>
-        <Required type="1" schemaName="account" displayName="Account" parentSchemaName="" solution="System (5.0)" />
-        <Dependent type="1" schemaName="account" displayName="Account" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="contact" displayName="Contact" parentSchemaName="" solution="msdynce_PortalPrivacyExtensions (9.2.10.0)" />
-        <Dependent type="1" schemaName="contact" displayName="Contact" />
+        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="msdyn_PowerAdminSettingsEmail (2.2.3552.1)" />
+        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
       </MissingDependency>
     </MissingDependencies>
   </SolutionManifest>
