@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="vn_MaxDiscount">
+  <defaultvalue>30</defaultvalue>
+  <description default="Highest discount percent allowed on any line.">
+    <label description="Highest discount percent allowed on any line." languagecode="1033" />
+  </description>
+  <displayname default="MaxDiscount">
+    <label description="MaxDiscount" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

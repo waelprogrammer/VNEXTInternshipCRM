@@ -3,6 +3,15 @@
   <Name LocalizedName="Task" OriginalName="">Task</Name>
   <EntityInfo>
     <entity Name="Task">
+      <LocalizedNames>
+        <LocalizedName description="Task" languagecode="1033" />
+      </LocalizedNames>
+      <LocalizedCollectionNames>
+        <LocalizedCollectionName description="Tasks" languagecode="1033" />
+      </LocalizedCollectionNames>
+      <Descriptions>
+        <Description description="Generic activity representing work needed to be done." languagecode="1033" />
+      </Descriptions>
       <attributes>
         <attribute PhysicalName="vn_automationkey">
           <Type>nvarchar</Type>
@@ -75,7 +84,7 @@
       <IsDocumentRecommendationsEnabled>0</IsDocumentRecommendationsEnabled>
       <IsBPFEntity>0</IsBPFEntity>
       <OwnershipTypeMask>UserOwned</OwnershipTypeMask>
-      <IsAuditEnabled>0</IsAuditEnabled>
+      <IsAuditEnabled>1</IsAuditEnabled>
       <IsRetrieveAuditEnabled>0</IsRetrieveAuditEnabled>
       <IsRetrieveMultipleAuditEnabled>0</IsRetrieveMultipleAuditEnabled>
       <IsActivity>1</IsActivity>

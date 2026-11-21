@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="vn_ApprovalAmount">
+  <defaultvalue>50000</defaultvalue>
+  <description default="Deal Total at or above this needs manager approval.">
+    <label description="Deal Total at or above this needs manager approval." languagecode="1033" />
+  </description>
+  <displayname default="ApprovalAmount">
+    <label description="ApprovalAmount" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

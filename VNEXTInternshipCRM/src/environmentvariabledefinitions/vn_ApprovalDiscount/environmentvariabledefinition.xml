@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="vn_ApprovalDiscount">
+  <defaultvalue>10</defaultvalue>
+  <description default="Any line discount above this percent needs manager approval (exactly 10 does not).">
+    <label description="Any line discount above this percent needs manager approval (exactly 10 does not)." languagecode="1033" />
+  </description>
+  <displayname default="ApprovalDiscount">
+    <label description="ApprovalDiscount" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

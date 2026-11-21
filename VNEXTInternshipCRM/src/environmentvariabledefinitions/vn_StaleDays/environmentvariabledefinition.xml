@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="vn_StaleDays">
+  <defaultvalue>14</defaultvalue>
+  <description default="Days without real deal progress before the deal is at risk.">
+    <label description="Days without real deal progress before the deal is at risk." languagecode="1033" />
+  </description>
+  <displayname default="StaleDays">
+    <label description="StaleDays" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>
