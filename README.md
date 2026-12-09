@@ -1,61 +1,70 @@
 # VNEXT Internship CRM
 
-Individual B2B sales application. Dataverse owns the sales records. A representative qualifies a Lead into one Opportunity, maintains its product lines, obtains required approval, and records Won or Lost.
+My B2B sales CRM for the VNEXT Internship 2026, built on Power Platform (Dataverse).
 
-## Architecture
+A sales rep captures a Lead, qualifies it into one Opportunity, adds products, gets manager approval for big deals, and closes the deal as Won or Lost.
 
-```text
-Model-driven app / code app (representative or manager)
-                  |
-                  v
-Dataverse records and C# Custom APIs
-    |-- Power Automate follows committed events and carries approval responses
-    |-- Copilot Studio reads authorized records and invokes permitted actions
-    +-- Power BI imports saved records and applies viewer row-level security
-```
+## Environment
 
-## Project and build
+- Environment: VNEXT-Development (https://orgf04b672d.crm.dynamics.com)
+- Solution: VNEXTInternshipCRM (unmanaged)
+- Publisher: VNEXT, prefix `vn`
+- Base currency: USD
+- Times are stored in UTC
 
-Solution unique name VNEXTInternshipCRM. Local publisher VNEXT, customization prefix vn. The PAC-generated source lives in VNEXTInternshipCRM/src. From the repository root, build an unmanaged development package using the following command.
+## Project structure
+
+- `VNEXTInternshipCRM/src` – the solution exported from the environment
+- `docs/M1` – M1 documents
+- `artifacts` – local solution packages
+
+## Build
+
+To pack the solution locally:
 
 ```powershell
 pac solution pack --folder VNEXTInternshipCRM/src --zipfile artifacts/VNEXTInternshipCRM-local.zip --packagetype Unmanaged
 ```
 
-## M0 readiness as of 15 November 2026
+To pull the latest changes from the environment:
 
-| Check | Evidence or outstanding action |
-|---|---|
-| Local tools | Git 2.53.0, PAC 2.14.1, .NET SDK 10.0.400 and Node 24.11.1 returned versions. Visual Studio Community MSBuild executable located. |
-| Environment and user | VNEXT-Development (https://orgf04b672d.crm.dynamics.com). Authenticated PAC profile VNEXT-CRM-M0 is active; live export and sync succeed. |
-| Region, type, Managed Environment status, base currency | Base currency **USD** (only currency in the environment). Region United States (crm.dynamics.com). Type and Managed Environment status still to confirm in the admin center. |
-| Identity, business unit and security roles | Await authenticated user and role inspection. Confirm test persona assignments with VNEXT. |
-| Plan, license, expiry and continuity | Verify assigned entitlements, environment expiry and access through handover. If access expires, arrange continuity with the group leader and retain versioned exports. |
-| Dataverse, model-driven app, plug-ins and Custom APIs | Verify Dataverse access, solution privileges and registration eligibility in the assigned environment. |
-| PCF and hosted code apps | Check environment settings and rights to host/publish with the assigned identity. |
-| Power Automate approvals | Verify allowed connections and real manager/worker availability. |
-| Copilot Studio | Verify entitlement, environment access and publishing rights. |
-| Power BI Service | Verify workspace, publishing and actual Viewer access for RLS testing. |
-| Solution export | Done. Unmanaged export and `pac solution sync` into VNEXTInternshipCRM/src; tag m0-initial. |
+```powershell
+cd VNEXTInternshipCRM
+pac solution sync --packagetype Unmanaged
+```
 
-## Synthetic data and role identities
+## Progress
 
-Proposed for agreement with VNEXT. Use fictional company and contact names, example.invalid email addresses and synthetic deals. Use assigned test accounts for Rep A1, Rep A2, Rep B, managers, Sales Administrator, Worker and report viewers. Confirm identities, business-unit assignments and permitted notification recipients with the group leader before live tests. Keep credentials out of source, packages and browser code. Use company-controlled registrations only where authorized.
+### M0 – Setup (done)
 
-## M1 Dataverse foundation (21 November 2026)
+Tools installed (Git, PAC CLI, .NET SDK, Node), PAC connected to VNEXT-Development, solution created and exported to Git. Tag: `m0-initial`.
 
-Five custom tables (vn_lead, vn_opportunity, vn_product, vn_opportunityline, vn_approvalrequest) with the full BRD §4 dictionary, plus extensions on native account, contact and task. Status reasons, choice values, Restrict relationships and three Active alternate keys (originating Lead, Product SKU, Task automation key) are in place. Environment, table and column audit are on. Policy values are stored as environment variables. Base currency USD; UTC time convention.
+Still to confirm with VNEXT: environment type and expiry, test user accounts and business units.
 
-Documentation in [docs/M1](docs/M1):
+### M1 – Dataverse tables (done)
 
-| Document | Content |
-|---|---|
-| [01-data-dictionary](docs/M1/01-data-dictionary.md) | Every column, type, requiredness and meaning; decimal example |
-| [02-erd](docs/M1/02-erd.md) | Entity relationship diagram with annotations |
-| [03-relationship-cascade-matrix](docs/M1/03-relationship-cascade-matrix.md) | Cardinality and delete/cascade behavior |
-| [04-choices-status-keys](docs/M1/04-choices-status-keys.md) | Choice values, status reasons, key states, environment variables |
-| [05-native-activity-inventory](docs/M1/05-native-activity-inventory.md) | Task/Phone Call Regarding and party support |
-| [06-seed-specification](docs/M1/06-seed-specification.md) | Synthetic data and what is intentionally not seeded |
-| [07-configuration-and-constraints](docs/M1/07-configuration-and-constraints.md) | Currency, UTC, audit, decisions and open constraints for M3 |
+- Created the five tables: Lead, Opportunity, Product, Opportunity Line and Approval Request
+- Added the extra columns on Account, Contact and Task
+- Set up choices, status reasons and relationships (delete is restricted everywhere)
+- Added three alternate keys: originating lead, product SKU and task automation key
+- Turned on auditing
+- Added the policy values as environment variables (50000, 10, 30, 14, 7)
+- Added some test data (accounts, contacts, leads, products – no opportunities)
 
-Server-side validation of these rules (required-at-step fields, server-set columns, contactability, pricing) is delivered in M3.
+Tag: `m1-dataverse`.
+
+M1 documents:
+
+- [Data dictionary](docs/M1/01-data-dictionary.md)
+- [ERD](docs/M1/02-erd.md)
+- [Relationships and cascade](docs/M1/03-relationship-cascade-matrix.md)
+- [Choices, status reasons and keys](docs/M1/04-choices-status-keys.md)
+- [Task and Phone Call check](docs/M1/05-native-activity-inventory.md)
+- [Test data](docs/M1/06-seed-specification.md)
+- [Settings and open points](docs/M1/07-configuration-and-constraints.md)
+
+The business rules on top of these tables (validation, calculations, protection) come in M3.
+
+## Test data
+
+All test data is fake. Emails use `example.invalid`. No credentials are stored in this repository.

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Qualify Lead</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            color: #242424;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            padding: 20px 24px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .header p {
+            margin: 4px 0 0;
+            color: #616161;
+            font-size: 13px;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 24px 16px;
+        }
+
+        .section-title {
+            margin: 20px 0 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #616161;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .field label .req {
+            color: #c50f1f;
+        }
+
+        .field input {
+            width: 100%;
+            height: 32px;
+            padding: 0 10px;
+            font: inherit;
+            border: 1px solid #d1d1d1;
+            border-bottom-color: #616161;
+            border-radius: 4px;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-bottom: 2px solid #0f6cbd;
+        }
+
+        .path {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            border: 1px solid #d1d1d1;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .path:hover {
+            background: #f5f5f5;
+        }
+
+        .path input {
+            margin-top: 3px;
+            accent-color: #0f6cbd;
+        }
+
+        .path strong {
+            display: block;
+        }
+
+        .path span {
+            color: #616161;
+            font-size: 13px;
+        }
+
+        .path:has(input:checked) {
+            border-color: #0f6cbd;
+            background: #ebf3fc;
+        }
+
+        .picker {
+            display: none;
+            margin: 4px 0 14px 28px;
+        }
+
+        .pick-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pick-row input {
+            flex: 1;
+            background: #fafafa;
+        }
+
+        .pick-row button {
+            background: #fff;
+            border: 1px solid #d1d1d1;
+            color: #0f6cbd;
+            padding: 0 14px;
+        }
+
+        #error {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 4px;
+            background: #fde7e9;
+            color: #a4262c;
+            border-left: 4px solid #c50f1f;
+        }
+
+        .footer {
+            padding: 12px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        button {
+            height: 32px;
+            padding: 0 20px;
+            font: inherit;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #cancelBtn {
+            background: #fff;
+            border: 1px solid #d1d1d1;
+            color: #242424;
+        }
+
+        #okBtn {
+            background: #0f6cbd;
+            border: 1px solid #0f6cbd;
+            color: #fff;
+        }
+
+        #okBtn:disabled {
+            background: #bdbdbd;
+            border-color: #bdbdbd;
+            cursor: default;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>Qualify lead</h1>
+        <p id="leadInfo">Create the deal and choose the customer.</p>
+    </div>
+
+    <div class="content">
+        <div class="section-title">Deal</div>
+
+        <div class="field">
+            <label for="oppName">Opportunity name <span class="req">*</span></label>
+            <input id="oppName" type="text" maxlength="200" />
+        </div>
+
+        <div class="field">
+            <label for="closeDate">Expected close date <span class="req">*</span></label>
+            <input id="closeDate" type="date" />
+        </div>
+
+        <!--Customer choose-->
+        <div class="section-title">Customer</div>
+
+        <label class="path">
+            <input type="radio" name="path" value="createBoth" checked />
+            <div><strong>New account and new contact</strong><span>Created from the lead company and person.</span>
+            </div>
+        </label>
+
+        <label class="path">
+            <input type="radio" name="path" value="reuseAccount" />
+            <div>
+                <strong>Existing account, new contact</strong>
+                <span>Pick the company. The person is created underit.</span>
+            </div>
+        </label>
+
+        <label class="path">
+            <input type="radio" name="path" value="reuseBoth" />
+            <div>
+                <strong>Existing account and existing contact</strong>
+                <span>Pick the company and one of its contacts.</span>
+            </div>
+        </label>
+
+        <div id="accountPicker" class="field picker">
+            <label>Account <span class="req">*</span></label>
+            <div class="pick-row">
+                <input id="accountName" type="text" readonly placeholder="No account selected" />
+                <button id="accountBtn" type="button" onclick="chooseAccount()">Choose</button>
+            </div>
+        </div>
+
+        <div id="contactPicker" class="field picker">
+            <label>Contact <span class="req">*</span></label>
+            <div class="pick-row">
+                <input id="contactName" type="text" readonly placeholder="No contact selected" />
+                <button id="contactBtn" type="button" onclick="chooseContact()">Choose</button>
+            </div>
+        </div>
+
+        <div id="error"></div>
+    </div>
+
+    <div class="footer">
+        <button id="cancelBtn">Cancel</button>
+        <button id="okBtn">Qualify</button>
+    </div>
+
+    <script>
+        // JS: the logic will go here
+        // ===== 1. SETUP =====
+        var Xrm = window.parent.Xrm;// Dataverse client API, from the app page
+        // location.search : search for something after ? in the url
+        // here we get the id value from the url
+        var leadId = new URLSearchParams(location.search).get("data");// lead Id sent by the Qualify button
+        var account = null; // chosen account { id, name }
+        var contact = null; // chosen contact { id, name }
+
+        // ===== 2. FILL THE DIALOG FROM THE LEAD =====
+        // we get the id of the lead so we retrieve the record of it from the dataverse
+        // i take the name of the lead to put it as opportinuty name if the sale user he can use it directly if he dont want he can change it
+        Xrm.WebApi.retrieveRecord("vn_lead", leadId, "?$select=vn_name,vn_companyname,vn_firstname,vn_lastname")
+            .then(function (lead) {
+                var person = ((lead.vn_firstname || "") + " " + lead.vn_lastname).trim();
+                // under the header change the text to name of this person on the lead and also with the account name
+                document.getElementById("leadInfo").textContent = person + " · " + (lead.vn_companyname || "");
+                // and also fill the opportunity with the name fo the lead (Topic : vn_name)
+                document.getElementById("oppName").value = lead.vn_name;// opportunity name give the input a value
+            });
+
+        // Now the second input put the day we suggest a day from today + 30 as default closeDate if not the sale user change it
+        var in30 = new Date();                 // today
+        in30.setDate(in30.getDate() + 30);     // + 30 days
+        // slice(0, 10) to get only the date part (YYYY-MM-DD) (first 10 characters)
+        // toISOString() to convert the date to a string in ISO format (YYYY-MM-DDTHH:mm:ss.sssZ)
+        document.getElementById("closeDate").value = in30.toISOString().slice(0, 10);
+
+
+        // ===== 3. SHOW THE PICKERS THE CHOSEN PATH NEEDS =====
+        function selectedPath() {
+            // document.querySelector( "..." )   ➜ dawwer bel safha 3a AWWAL element byeshbah el wasf
+
+            // "input[name=path]:checked"        ➜ el wasf:
+            //   input                            ➜ element <input>
+            //   [name=path]                      ➜ li el name taba3o = "path"   (el 3 radios)
+            //   :checked                         ➜ w huwe m2ashshar             (wa7ad bas)
+
+            // .value                             ➜ el value taba3o
+            return document.querySelector("input[name=path]:checked").value;   // createBoth / reuseAccount / reuseBoth
+        }
+
+        // now after we create the function that give me what the user select 
+        // i create the function that refresh the things that we need to see when he choose option
+        // simply we have two things : 
+        // if he choose 
+        // createBoth nothing appear
+        // reuse Account :the contact input appear to let him choose a contact related to this account 
+        // reuse Both : the contact and account input appear
+        function refreshPickers() {
+            var path = selectedPath();                                  // which card is chosen
+            var accountBox = document.getElementById("accountPicker");
+            var contactBox = document.getElementById("contactPicker");
+
+            // card 1: new account + new contact -> nothing to choose
+            if (path === "createBoth") {
+                accountBox.style.display = "none";
+                contactBox.style.display = "none";
+            }
+
+            // card 2: existing account + new contact -> choose the account only
+            if (path === "reuseAccount") {
+                accountBox.style.display = "block";
+                contactBox.style.display = "none";
+            }
+
+            // card 3: existing account + existing contact -> choose both
+            if (path === "reuseBoth") {
+                accountBox.style.display = "block";
+                contactBox.style.display = "block";
+            }
+        }
+
+        // add listener to the list of radio to refresh each time the user choose an option
+        document.querySelectorAll("input[name=path]").forEach(function (radio) {
+            radio.addEventListener("change", refreshPickers);                  // each time the rep picks a card
+        });
+
+
+
+        // 4. CHOOSE ACCOUNT / CONTACT 
+        function chooseAccount() {
+            //  lookupObjects give me : byrajje3 3 ashya bas la kel record:
+            // result = [
+            //   {
+            //     id:         "{FBC4CA2D-...}",       // el Id
+            //     name:       "Nassar Consulting",    // el esem (primary column)
+            //     entityType: "account"               // ayya table
+            //   }
+            // ]
+            Xrm.Utility.lookupObjects({            // open the Dataverse lookup window
+                entityTypes: ["account"],             // list accounts
+                defaultEntityType: "account",
+                allowMultiSelect: false          // only one
+            }).then(function (result) {
+                if (result.length === 0) { return; }         // rep closed the window without choosing
+
+                // / [{}] / g
+                //   ───── ─
+                //     │   └── g = "global": kel marra byla2iha (mesh bas awwal wa7de)
+                //     └────── [{}] = ay 7arf men hol: {  aw  }
+
+                // , ""   ➜ 7ott bi mahala "" (ya3ni emsa7a)
+                account = { id: result[0].id.replace(/[{}]/g, ""), name: result[0].name };   // id comes as {GUID} -> remove the braces   // remember it
+                // now show it in the input of the account 
+                document.getElementById("accountName").value = account.name;   // show the name
+
+                // 5teret account fa hala2 be5tar contact fa eza ken fi shi ma7tout bshilu
+                contact = null; // account changed -> old contact not valid
+                document.getElementById("contactName").value = "";
+            });
+        }
+
+        function chooseContact() {
+            if (account === null) {// contact needs the account first
+                showError("Choose the account first.");
+                return;
+            }
+            Xrm.Utility.lookupObjects({
+                entityTypes: ["contact"],
+                defaultEntityType: "contact",
+                allowMultiSelect: false,
+                filters: [{  // hon ma be3rod kelshi bas yalli marboutin bel account yalli 5taro
+                    entityLogicalName: "contact", // hal filter la ayya table
+                    // XML to filter : we choose wich column(attribute) then it be eq (equal) to this value the accountId that we have it
+                    filterXml: "<filter><condition attribute='parentcustomerid' operator='eq' value='" + account.id + "' /></filter>"
+                }]
+            }).then(function (result) {
+                if (result.length === 0) { return; }
+
+                // same take the id and the name of the contact
+                contact = { id: result[0].id.replace(/[{}]/g, ""), name: result[0].name };
+                // display it in the input
+                document.getElementById("contactName").value = contact.name;
+            });
+        }
+
+
+        // ===== 5. CHECK, CONFIRM, CALL EXT10 =====
+        function showError(message) {                        // show (or hide) the red banner
+            var box = document.getElementById("error");
+            box.textContent = message;
+            box.style.display = message ? "block" : "none";
+        }
+
+        function validate() {                                // same idea as RequireText in the plugin
+            var path = selectedPath();
+            if (document.getElementById("oppName").value.trim() === "") { return "Enter the opportunity name."; }
+            if (document.getElementById("closeDate").value === "") { return "Choose the expected close date."; }
+            if (path !== "createBoth" && account === null) { return "Choose the existing account."; }
+            // check here just the contact because he can't write it if he dont choose an account before so no need to check the account
+            if (path === "reuseBoth" && contact === null) { return "Choose the existing contact."; }
+            return ""; // no problem
+        }
+
+        // get the button of Qualify
+        document.getElementById("okBtn").addEventListener("click", function () {
+            var problem = validate(); // validate
+            // if there is a problem display it if no he remove it 
+            showError(problem);
+            // if there was a problem stop
+            if (problem) { return; }
+
+            var path = selectedPath();
+            var text = "A new account, a new contact and a new opportunity will be created.";
+            // display panel after clicking qualify tell the user what will happen
+            if (path === "reuseAccount") { text = "A new contact will be created under " + account.name + ", with a new opportunity."; }
+            if (path === "reuseBoth") { text = "A new opportunity will be created for " + account.name + " and " + contact.name + "."; }
+
+            // open a panel for the dialogue as confirmation
+            // dialogue have by default cancel and another button to say ok 
+            // we change the ok button name to Qualify 
+            // from this : confirmButtonLabel: "Qualify" 
+            Xrm.Navigation.openConfirmDialog({ title: "Qualify this lead?", text: text, confirmButtonLabel: "Qualify" })
+                .then(function (answer) {
+                    // if the user choose the button qualify so we have answer.confirmed
+                    if (answer.confirmed) { callQualify(path); }
+                });
+        });
+
+        function callQualify(path) {
+            var btn = document.getElementById("okBtn");
+            // now we send the call to the plugin to work so we need to wait until the plugin finish
+            // we dont let the user think that nothing happen and click another time
+            // so we disable it and we change the text to Qualifying... 
+            btn.disabled = true;
+            btn.textContent = "Qualifying...";
+
+            // request = Target + InputParameters of the plugin
+            var request = {
+                entity: { entityType: "vn_lead", id: leadId },// Bound : Entity to tell me wich table and wich record -> catch it with Target in C#
+                OpportunityName: document.getElementById("oppName").value.trim(),// -> InputParameters["OpportunityName"]
+                // we add time 0 to not let the browser take a time and change the day
+                ExpectedCloseDate: new Date(document.getElementById("closeDate").value + "T00:00:00Z") // -> InputParameters["ExpectedCloseDate"]
+            };
+            // Javscript doen't have types so we need to send the type of each value to the webapi -> C#
+            var types = {
+                entity: {
+                    typeName: "mscrm.vn_lead", // mean type from dataverse table (record type)
+                    structuralProperty: 5 // for webapi to know how to write this type (complex)
+                },
+                OpportunityName: {
+                    typeName: "Edm.String", // Edm : mean type from the webapi simple (string webapi type)
+                    structuralProperty: 1 // simple type
+                },
+                ExpectedCloseDate: {
+                    typeName: "Edm.DateTimeOffset", // (Date webapi type)
+                    structuralProperty: 1
+                }
+            };
+            // if not create both : i add the account id (in resuseBoth or reuseAccount)
+            if (path !== "createBoth") { // send only what the card needs
+                // add to the request this new field
+                request.ExistingAccountId = account.id;
+                types.ExistingAccountId = { typeName: "Edm.Guid", structuralProperty: 1 };
+            }
+            // if the two : i add the contact also 
+            if (path === "reuseBoth") {
+                request.ExistingContactId = contact.id;
+                types.ExistingContactId = { typeName: "Edm.Guid", structuralProperty: 1 };
+            }
+
+            request.getMetadata = function () { // tells Dataverse which API to call
+                return {
+                    operationName: "vn_QualifyLead",   // esem el API
+                    operationType: 0,                  // Action (bi8ayyer data)
+                    boundParameter: "entity",          // marbut 3a record, w el record bi request.entity
+                    parameterTypes: types              // shu type kel value
+                };
+            };
+
+            Xrm.WebApi.online.execute(request) // call EXT10
+                .then(function (response) { return response.json(); }) // OutputParameters
+                .then(function (result) {
+                    Xrm.Navigation.openForm(
+                        {
+                            entityName: "vn_opportunity",// wich table (form of opportunity)
+                            entityId: result.OpportunityId // wich record
+                        }
+                    );   // open the new deal
+                })
+                .catch(function (e) {
+                    showError(e.message); // message thrown by the plugin
+                    // re enable the button qualify
+                    btn.disabled = false;
+                    btn.textContent = "Qualify";
+                });
+        }
+
+        // 6. CANCEL the qualify close the dialogue
+        document.getElementById("cancelBtn").addEventListener("click", function () {
+            window.close();
+        });
+    </script>
+</body>
+
+</html>
