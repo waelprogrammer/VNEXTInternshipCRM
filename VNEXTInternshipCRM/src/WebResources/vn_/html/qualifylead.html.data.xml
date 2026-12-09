@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{0f5faeca-5aed-f111-84e9-6045bd0660c6}</WebResourceId>
+  <Name>vn_/html/qualifylead.html</Name>
+  <DisplayName>Qualify lead dialog</DisplayName>
+  <Description>Qualify dialog: 3 customer paths, confirm, calls vn_QualifyLead.</Description>
+  <WebResourceType>1</WebResourceType>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/vn_htmlqualifyleadhtml0F5FAECA-5AED-F111-84E9-6045BD0660C6</FileName>
+</WebResource>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>vn_VNEXTSalesCRM</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="account" />
+    <AppModuleComponent type="1" schemaName="activitypointer" />
+    <AppModuleComponent type="1" schemaName="contact" />
+    <AppModuleComponent type="1" schemaName="phonecall" />
+    <AppModuleComponent type="1" schemaName="task" />
+    <AppModuleComponent type="1" schemaName="vn_approvalrequest" />
+    <AppModuleComponent type="1" schemaName="vn_lead" />
+    <AppModuleComponent type="1" schemaName="vn_opportunity" />
+    <AppModuleComponent type="1" schemaName="vn_product" />
+    <AppModuleComponent type="29" id="{7abd63b9-42e8-f111-84e9-6045bd0660c6}" />
+    <AppModuleComponent type="60" id="{ff5173a6-19e8-f111-84e9-6045bd0660c6}" />
+    <AppModuleComponent type="60" id="{13ba374e-1ae8-f111-84e9-6045bd0660c6}" />
+    <AppModuleComponent type="60" id="{8448b78f-8f42-454e-8e2a-f8196b0419af}" />
+    <AppModuleComponent type="62" schemaName="vn_VNEXTSalesCRM" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{a386d85c-18eb-f111-84e9-6045bd0660c6}" />
+    <Role id="{1f20f270-0ceb-f111-84e9-6045bd0660c6}" />
+    <Role id="{96e80223-8aea-f111-84e9-6045bd0660c6}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="VNEXT Sales CRM" languagecode="1033" />
+  </LocalizedNames>
+  <appelements>
+    <appelement uniquename="vn_vn_VNEXTSalesCRM_canvasappid_vn_vnextsalescrmdefaultcommandlibrary_d1975">
+      <canvasappid>
+        <name>vn_vnextsalescrmdefaultcommandlibrary_d1975</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>vn_vn_VNEXTSalesCRM_canvasappid_vn_vnextsalescrmdefaultcommandlibrary_d1975</name>
+    </appelement>
+  </appelements>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

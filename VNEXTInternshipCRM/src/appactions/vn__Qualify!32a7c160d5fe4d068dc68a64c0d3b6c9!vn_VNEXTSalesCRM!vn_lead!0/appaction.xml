@@ -1,0 +1,32 @@
+<appaction uniquename="vn__Qualify!32a7c160d5fe4d068dc68a64c0d3b6c9!vn_VNEXTSalesCRM!vn_lead!0">
+  <appmoduleid>
+    <uniquename>vn_VNEXTSalesCRM</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Qualify">
+    <label description="Qualify" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_lead</logicalname>
+  </contextentity>
+  <contextvalue>vn_lead</contextvalue>
+  <fonticon>$clientsvg:Accept</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Qualify!32a7c160d5fe4d068dc68a64c0d3b6c9</name>
+  <onclickeventjavascriptfunctionname>openQualifyDialog</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>bf4e2ebf-63ed-f111-84e9-6045bd0660c6</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100015.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

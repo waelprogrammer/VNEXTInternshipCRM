@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{1cbde2fd-3be7-f111-84e9-6045bd0660c6}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="vn_name" select="1" icon="1" preview="1">
+        <row name="result" id="vn_leadid">
+          <cell name="vn_name" width="200" />
+          <cell name="vn_source" width="100" />
+          <cell name="vn_rating" width="100" />
+          <cell name="ownerid" width="120" />
+          <cell name="createdon" width="110" />
+          <cell name="vn_nextfollowupdate" width="140" />
+          <cell name="statuscode" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="vn_lead">
+          <attribute name="vn_name" />
+          <attribute name="vn_source" />
+          <attribute name="vn_rating" />
+          <attribute name="ownerid" />
+          <attribute name="createdon" />
+          <attribute name="vn_nextfollowupdate" />
+          <attribute name="statuscode" />
+          <attribute name="vn_leadid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="vn_nextfollowupdate" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Team Open Leads" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="V03 - Active Leads in the caller's authorized scope. Follow-up ascending." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

@@ -5,34 +5,112 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
-        <tab verticallayout="true" id="{488084F4-44AB-4D1D-B044-0D22311F47E7}" IsUserDefined="1">
+        <tab name="tab_summary" id="{7a48296e-6202-4763-a000-f9fe6bbe9fbf}" IsUserDefined="0" locklevel="0" showlabel="true" verticallayout="true">
           <labels>
-            <label description="General" languagecode="1033" />
+            <label description="Summary" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section showlabel="false" showbar="false" IsUserDefined="0" id="{A0A57CDE-2CE6-4223-815B-C45F935C0296}">
+                <section name="sec_parent" id="{94124524-b1d8-4b39-b35c-09fc4d6efc4e}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
                   <labels>
-                    <label description="General" languagecode="1033" />
+                    <label description="Deal and product" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{91AE0F9E-2641-4EC4-879B-E66EE1F6BC05}">
+                      <cell id="{c04416b2-0170-466d-8b35-00274513b93e}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Line Name" languagecode="1033" />
+                          <label description="Opportunity" languagecode="1033" />
                         </labels>
-                        <control id="vn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_name" />
+                        <control id="vn_opportunity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_opportunity" disabled="true" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{02309A1C-7243-4816-848E-ECD14D0A2F76}">
+                      <cell id="{b4a60a76-2827-48ce-beec-13224a766fe4}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Owner" languagecode="1033" />
+                          <label description="Product" languagecode="1033" />
                         </labels>
-                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                        <control id="vn_product" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_product" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_snapshot" id="{44bbe8dd-dc9e-480e-99b0-5ab2e060f0d4}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Snapshot at Add" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4692102d-d95a-4640-8646-09432fc7bbc7}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Snapshot SKU" languagecode="1033" />
+                        </labels>
+                        <control id="vn_snapshotsku" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_snapshotsku" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4d91fbec-6c7b-4b9b-8973-8d3b2e5dc8fb}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Snapshot Name" languagecode="1033" />
+                        </labels>
+                        <control id="vn_snapshotname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_snapshotname" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{287e1816-27e2-4283-a766-b234dfee34ce}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Unit Price" languagecode="1033" />
+                        </labels>
+                        <control id="vn_unitprice" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_unitprice" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_amounts" id="{eb5540ba-b6bb-4f9c-8bd8-d9f4e6ecbe3a}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Quantity and amounts" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{03108253-1c8f-4760-976e-2da516a08f67}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Quantity" languagecode="1033" />
+                        </labels>
+                        <control id="vn_quantity" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="vn_quantity" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6f234861-2627-4141-bb49-e872ab9cd981}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Discount %" languagecode="1033" />
+                        </labels>
+                        <control id="vn_discountpercent" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="vn_discountpercent" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b290d79e-253e-409f-9048-49350c4173da}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Gross Amount" languagecode="1033" />
+                        </labels>
+                        <control id="vn_grossamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_grossamount" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a80846b3-4ec6-407c-8369-f0dadd974c83}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Discount Amount" languagecode="1033" />
+                        </labels>
+                        <control id="vn_discountamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_discountamount" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6fd6ce16-c77f-4ed4-a988-751fb9df1df6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Net Amount" languagecode="1033" />
+                        </labels>
+                        <control id="vn_netamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_netamount" disabled="true" />
                       </cell>
                     </row>
                   </rows>
@@ -42,6 +120,44 @@
           </columns>
         </tab>
       </tabs>
+      <header id="{ff301ff2-5715-45b3-8168-f7bdfe6d9b90}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{062d52ab-134f-4d29-8601-132f95c65143}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Quantity" languagecode="1033" />
+              </labels>
+              <control id="header_vn_quantity" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="vn_quantity" disabled="true" />
+            </cell>
+            <cell id="{d35e85b9-bb53-4e19-9b34-2a4115730c53}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Discount %" languagecode="1033" />
+              </labels>
+              <control id="header_vn_discountpercent" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="vn_discountpercent" disabled="true" />
+            </cell>
+            <cell id="{e2e82982-f572-41a5-baed-6269ed6c4db0}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Net Amount" languagecode="1033" />
+              </labels>
+              <control id="header_vn_netamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_netamount" disabled="true" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{4f81b13e-a4b3-47d9-9676-a6a0b7f9f20b}" celllabelposition="Top" columns="1" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{7fafcabf-531c-472f-afb3-edf16e5663ee}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

@@ -5,18 +5,18 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
-        <tab verticallayout="true" id="{7ffe3db6-2fcb-48ee-898c-2b42728d5fc1}" IsUserDefined="1">
+        <tab verticallayout="true" id="{7ffe3db6-2fcb-48ee-898c-2b42728d5fc1}" IsUserDefined="1" name="tab_summary">
           <labels>
-            <label description="General" languagecode="1033" />
+            <label description="Summary" languagecode="1033" />
           </labels>
           <columns>
             <column width="100%">
               <sections>
-                <section showlabel="false" showbar="false" IsUserDefined="0" id="{7238743d-c67c-4ceb-9b7d-f7026d7b5f6a}">
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{7238743d-c67c-4ceb-9b7d-f7026d7b5f6a}" name="sec_lead">
                   <labels>
-                    <label description="General" languagecode="1033" />
+                    <label description="Lead" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
@@ -25,6 +25,22 @@
                           <label description="Topic" languagecode="1033" />
                         </labels>
                         <control id="vn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="vn_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c4678d5e-f6eb-4d99-875a-848e640850e5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Source" languagecode="1033" />
+                        </labels>
+                        <control id="vn_source" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_source" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6d229769-c104-4c2c-96ed-7034ce09138c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Rating" languagecode="1033" />
+                        </labels>
+                        <control id="vn_rating" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_rating" disabled="false" />
                       </cell>
                     </row>
                     <row>
@@ -37,11 +53,291 @@
                     </row>
                   </rows>
                 </section>
+                <section name="sec_person" id="c0005b54-bb18-4903-a5f9-4127cc070242" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Person and company" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{5accac84-6242-42fe-a012-75772cc762c3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="First Name" languagecode="1033" />
+                        </labels>
+                        <control id="vn_firstname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_firstname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{36b6f02e-26db-4af0-a195-8acf6ed4491a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Last Name" languagecode="1033" />
+                        </labels>
+                        <control id="vn_lastname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_lastname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f9c56dc0-6e9d-4ea5-9f6c-f0852225b8de}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Company Name" languagecode="1033" />
+                        </labels>
+                        <control id="vn_companyname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_companyname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5ff0c17a-45f4-4669-adf2-9f33ea7bc03e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Email" languagecode="1033" />
+                        </labels>
+                        <control id="vn_email" classid="{ADA2203E-B4CD-49BE-9DDF-234642B43B52}" datafieldname="vn_email" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f5adb48b-1e56-4bb0-aa52-5f0f4c1a06f5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Phone" languagecode="1033" />
+                        </labels>
+                        <control id="vn_phone" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_phone" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_assessment" id="ba8110fd-9252-4c50-94b7-e5d3ccbabdf8" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Assessment" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{dc41d735-8325-4215-a2bd-59e7924a9292}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Need" languagecode="1033" />
+                        </labels>
+                        <control id="vn_need" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="vn_need" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2bb11304-1bb4-4052-b3ad-56576935cc8f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Budget" languagecode="1033" />
+                        </labels>
+                        <control id="vn_budget" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="vn_budget" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c7560eb8-f2cd-4c98-b44e-b44ed81852fe}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Buying Target Date" languagecode="1033" />
+                        </labels>
+                        <control id="vn_buyingtargetdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_buyingtargetdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ea48049f-6fa8-4116-aa8a-8134bbbe7f12}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="vn_nextstep" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="vn_nextstep" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{80491be6-4821-4109-8bda-50df4aae20cc}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Next Follow-up Date" languagecode="1033" />
+                        </labels>
+                        <control id="vn_nextfollowupdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_nextfollowupdate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_activities" id="283af665-2951-4586-bfe1-c75aca766571" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Activities" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{cfdfe3e9-3bc7-461b-ba4a-90c11a4a2181}" rowspan="15" colspan="1">
+                        <labels>
+                          <label description="Note Text" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-C143-495E-A496-C962E5B4488E}" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_outcome" id="cee6d51c-9eb9-4246-89df-f68d8dffaf73" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Outcome" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec_qualification" id="6a11d64d-195c-4dec-a462-fcb29d118d38" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Qualification result" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{fd344c84-2cc4-45f8-a22a-130e5cce3ef8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account" languagecode="1033" />
+                        </labels>
+                        <control id="vn_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_account" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ca1a1574-5b70-4765-bd97-0bb6423b59c4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Contact" languagecode="1033" />
+                        </labels>
+                        <control id="vn_contact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_contact" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b8a44550-7266-4140-973d-793e929bd2ed}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Opportunity" languagecode="1033" />
+                        </labels>
+                        <control id="vn_opportunity" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_opportunity" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1cd3c169-26d8-4b8a-8e34-f991df8fd7cf}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Qualified On" languagecode="1033" />
+                        </labels>
+                        <control id="vn_qualifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_qualifiedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_disqualification" id="e5b4d51a-697a-4823-9532-dc128fbbea3e" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Disqualification" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{a460bcd7-3756-4cb7-887d-996404a54f4c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disqualification Reason" languagecode="1033" />
+                        </labels>
+                        <control id="vn_disqualificationreason" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_disqualificationreason" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0986dd4d-d30f-4ec2-b7a4-adf04c974758}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Duplicate Of" languagecode="1033" />
+                        </labels>
+                        <control id="vn_duplicateof" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="vn_duplicateof" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f45acaf2-bb11-4db5-91de-3f1e89843e4a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disqualification Comments" languagecode="1033" />
+                        </labels>
+                        <control id="vn_disqualificationcomments" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="vn_disqualificationcomments" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f7c417a8-6933-4aa2-b729-486e979395dc}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Disqualified On" languagecode="1033" />
+                        </labels>
+                        <control id="vn_disqualifiedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_disqualifiedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>
         </tab>
       </tabs>
+      <header id="{66950989-8920-4e2f-9030-4d6dc47f29ea}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{5098faca-a7c8-40c1-b723-e48a904889a9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{1c803f25-7f25-48c5-bf4a-601c3af6d0a0}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{4a00f736-2074-4d56-8387-a622ddc7a374}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{3412f62b-2e36-497b-bbb7-f09f6e063be5}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Status Reason" languagecode="1033" />
+              </labels>
+              <control id="header_statuscode" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+            </cell>
+            <cell id="{4eef9453-7312-42a6-b0a8-7bb4c1edb4e1}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Owner" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+            </cell>
+            <cell id="{953dd4fe-f260-4ef3-b2c6-249383d10928}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Rating" languagecode="1033" />
+              </labels>
+              <control id="header_vn_rating" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="vn_rating" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{c77012d7-afcd-4911-bc35-da2512048314}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{768dcb16-557b-486a-aefb-99ed78288d7e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{fec4d4a3-86f4-4f55-828e-64c218a83171}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{394ebd19-d7f8-4d8e-8aac-6118aeca4a6e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

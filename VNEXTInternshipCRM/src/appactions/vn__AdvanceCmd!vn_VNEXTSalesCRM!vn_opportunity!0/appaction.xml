@@ -1,0 +1,31 @@
+<appaction uniquename="vn__AdvanceCmd!vn_VNEXTSalesCRM!vn_opportunity!0">
+  <appmoduleid>
+    <uniquename>vn_VNEXTSalesCRM</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Advance">
+    <label description="Advance" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>vn_opportunity</logicalname>
+  </contextentity>
+  <contextvalue>vn_opportunity</contextvalue>
+  <fonticon>$clientsvg:Forward</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>AdvanceCmd</name>
+  <onclickeventjavascriptfunctionname>VN.Commands.advance</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>5945e89b-80ea-f111-84e9-6045bd0660c6</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100010.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

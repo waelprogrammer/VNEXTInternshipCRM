@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ExistingContactId">
+  <description default="Existing Contact Id">
+    <label description="Existing Contact Id" languagecode="1033" />
+  </description>
+  <displayname default="Existing Contact Id">
+    <label description="Existing Contact Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>ExistingContactId</name>
+  <type>12</type>
+</customapirequestparameter>

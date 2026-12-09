@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{7abd63b9-42e8-f111-84e9-6045bd0660c6}" Name="Opportunity Sales Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/OpportunitySalesProcess-7ABD63B9-42E8-F111-84E9-6045BD0660C6.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>vn_opportunitysalesprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>vn_Opportunity</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Opportunity Sales Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{5a01a4a0-1ca1-4632-a9e6-76b8d63cfbda}">
+      <label languagecode="1033" description="Qualify" />
+    </steplabels>
+    <steplabels id="{4c82f02a-1d91-44ef-96df-e3ff86ac741f}">
+      <label languagecode="1033" description="Need" />
+    </steplabels>
+    <steplabels id="{594c4767-b0ee-4f6b-b448-90d8e3209fcb}">
+      <label languagecode="1033" description="Decision Maker" />
+    </steplabels>
+    <steplabels id="{0705033f-7ceb-412d-9fd2-7bd65147bc7a}">
+      <label languagecode="1033" description="Next Step" />
+    </steplabels>
+    <steplabels id="{9101790e-e610-4a1b-9054-2c5f75303b93}">
+      <label languagecode="1033" description="Next Follow-up Date" />
+    </steplabels>
+    <steplabels id="{9f2f313c-c688-41bd-9790-f82b3fcb2b54}">
+      <label languagecode="1033" description="Develop" />
+    </steplabels>
+    <steplabels id="{ff9ed2ee-f753-47d3-a390-2a2ae220083f}">
+      <label languagecode="1033" description="Proposal Summary" />
+    </steplabels>
+    <steplabels id="{350837e7-be5b-450d-be62-076510f1f148}">
+      <label languagecode="1033" description="Next Step" />
+    </steplabels>
+    <steplabels id="{ce2c79a9-0003-4315-a609-2bfef6289030}">
+      <label languagecode="1033" description="Next Follow-up Date" />
+    </steplabels>
+    <steplabels id="{3e3a0bec-01f8-4e4b-9ab3-09576810141f}">
+      <label languagecode="1033" description="Propose" />
+    </steplabels>
+    <steplabels id="{6ac7554c-5c3e-4045-bb42-27e08ec3cf83}">
+      <label languagecode="1033" description="Total" />
+    </steplabels>
+    <steplabels id="{a2d1baaf-414c-4cd0-84df-0868233fcf7a}">
+      <label languagecode="1033" description="Expected Close Date" />
+    </steplabels>
+    <steplabels id="{6bf67586-7f3c-4f42-af53-fbc846f9d018}">
+      <label languagecode="1033" description="Next Step" />
+    </steplabels>
+    <steplabels id="{392fcb63-8fd5-48cd-b0e1-37fbdd6fef30}">
+      <label languagecode="1033" description="Next Follow-up Date" />
+    </steplabels>
+    <steplabels id="{b5b3bcc5-1c10-4cee-80d6-5bd838d12a72}">
+      <label languagecode="1033" description="Close" />
+    </steplabels>
+    <steplabels id="{49c1e8ed-8d33-4693-be74-9b81f81b990e}">
+      <label languagecode="1033" description="Current Approval" />
+    </steplabels>
+    <steplabels id="{a4a9d1f1-4b15-408f-a907-7975852a7be3}">
+      <label languagecode="1033" description="Expected Close Date" />
+    </steplabels>
+    <steplabels id="{7c6f5c29-cf64-423b-8839-28e727c2ab63}">
+      <label languagecode="1033" description="Next Step" />
+    </steplabels>
+    <steplabels id="{50c1e0ff-33d1-49d5-bc7c-19245cc9895b}">
+      <label languagecode="1033" description="Next Follow-up Date" />
+    </steplabels>
+  </labels>
+</Workflow>

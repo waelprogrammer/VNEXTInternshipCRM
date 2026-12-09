@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="OpportunityName">
+  <description default="OpportunityName">
+    <label description="OpportunityName" languagecode="1033" />
+  </description>
+  <displayname default="Opportunity Name">
+    <label description="Opportunity Name" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>OpportunityName</name>
+  <type>10</type>
+</customapirequestparameter>

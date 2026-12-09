@@ -10,22 +10,28 @@
     <layoutxml>
       <grid name="resultset" jump="vn_name" select="1" icon="1" preview="1">
         <row name="result" id="vn_productid">
-          <cell name="vn_name" width="300" />
-          <cell name="createdon" width="125" />
+          <cell name="vn_name" width="200" />
+          <cell name="vn_sku" width="110" />
+          <cell name="vn_unitprice" width="110" />
+          <cell name="transactioncurrencyid" width="100" />
+          <cell name="modifiedon" width="130" />
         </row>
       </grid>
     </layoutxml>
     <querytype>0</querytype>
     <fetchxml>
-      <fetch version="1.0" mapping="logical">
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
         <entity name="vn_product">
-          <attribute name="vn_productid" />
           <attribute name="vn_name" />
-          <attribute name="createdon" />
-          <order attribute="vn_name" descending="false" />
+          <attribute name="vn_sku" />
+          <attribute name="vn_unitprice" />
+          <attribute name="transactioncurrencyid" />
+          <attribute name="modifiedon" />
+          <attribute name="vn_productid" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
           </filter>
+          <order attribute="vn_name" descending="false" />
         </entity>
       </fetch>
     </fetchxml>
@@ -33,5 +39,8 @@
     <LocalizedNames>
       <LocalizedName description="Active Products" languagecode="1033" />
     </LocalizedNames>
+    <Descriptions>
+      <Description description="V16 - Active catalog Products. Name ascending." languagecode="1033" />
+    </Descriptions>
   </savedquery>
 </savedqueries>

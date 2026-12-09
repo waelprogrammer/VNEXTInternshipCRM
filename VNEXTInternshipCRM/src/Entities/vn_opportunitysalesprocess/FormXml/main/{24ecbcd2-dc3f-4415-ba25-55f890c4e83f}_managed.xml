@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{24ecbcd2-dc3f-4415-ba25-55f890c4e83f}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{5a01a4a0-1ca1-4632-a9e6-76b8d63cfbda}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{9b1d6c9b-288b-47bf-8ac8-b36d6d43f2ed}">
+          <labels>
+            <label description="Qualify" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{c689be01-cf04-66cf-2459-546d96c2d497}" name="StageStep3_section1" labelid="{fa52d1e5-fa68-45a3-b0a6-53fccbf43caa}">
+                  <labels>
+                    <label description="Qualify" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4c82f02a-1d91-44ef-96df-e3ff86ac741f}" showlabel="true" visible="true" labelid="{072389b3-6fd2-4a28-a7ab-6ef17f79ef7c}">
+                        <labels>
+                          <label description="Need" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_need" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_need" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{594c4767-b0ee-4f6b-b448-90d8e3209fcb}" showlabel="true" visible="true" labelid="{d0f1699a-e764-4a0b-aed2-e79da3985ceb}">
+                        <labels>
+                          <label description="Decision Maker" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_decisionmaker" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_decisionmaker" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0705033f-7ceb-412d-9fd2-7bd65147bc7a}" showlabel="true" visible="true" labelid="{0f509ad4-9bc8-49a1-b301-958bcc3e2f02}">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextstep" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_nextstep" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9101790e-e610-4a1b-9054-2c5f75303b93}" showlabel="true" visible="true" labelid="{6a21d067-8cd1-42bc-9af7-8170af92072b}">
+                        <labels>
+                          <label description="Next Follow-up Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextfollowupdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_nextfollowupdate" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{9f2f313c-c688-41bd-9790-f82b3fcb2b54}" name="StageStep13" locklevel="0" expanded="true" visible="false" labelid="{c002e94f-fc27-4953-aaa4-f16d92dcac77}">
+          <labels>
+            <label description="Develop" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{ae6adfda-114e-627f-82a0-74d87a1a5630}" name="StageStep13_section1" labelid="{fe96cf38-9716-4d76-a00a-b5311dda842f}">
+                  <labels>
+                    <label description="Develop" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ff9ed2ee-f753-47d3-a390-2a2ae220083f}" showlabel="true" visible="true" labelid="{154f9e0c-24e3-4d20-ae95-60e807d8954e}">
+                        <labels>
+                          <label description="Proposal Summary" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_proposalsummary" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_proposalsummary" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{350837e7-be5b-450d-be62-076510f1f148}" showlabel="true" visible="true" labelid="{d0a7d236-a6d4-4088-80c3-8a89284798aa}">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextstep" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_nextstep" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ce2c79a9-0003-4315-a609-2bfef6289030}" showlabel="true" visible="true" labelid="{9c652b34-9b07-4202-9511-83672075ea6f}">
+                        <labels>
+                          <label description="Next Follow-up Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextfollowupdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_nextfollowupdate" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{3e3a0bec-01f8-4e4b-9ab3-09576810141f}" name="StageStep21" locklevel="0" expanded="true" visible="false" labelid="{1aa70a48-999b-4d85-ae7a-abeb30e41c10}">
+          <labels>
+            <label description="Propose" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{951eb545-0a10-9320-d977-63d921a6a65d}" name="StageStep21_section1" labelid="{34a9a549-7aa2-4a1b-82b2-cd1aeb0c14e5}">
+                  <labels>
+                    <label description="Propose" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6ac7554c-5c3e-4045-bb42-27e08ec3cf83}" showlabel="true" visible="true" labelid="{4ecaa74c-161c-4bb4-b829-842180277614}">
+                        <labels>
+                          <label description="Total" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_total" classid="{533b9e00-756b-4312-95a0-dc888637ac78}" datafieldname="vn_total" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a2d1baaf-414c-4cd0-84df-0868233fcf7a}" showlabel="true" visible="true" labelid="{8a7649ac-cf2d-4a75-a06b-bd042e08aa61}">
+                        <labels>
+                          <label description="Expected Close Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_expectedclosedate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_expectedclosedate" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6bf67586-7f3c-4f42-af53-fbc846f9d018}" showlabel="true" visible="true" labelid="{801cd21b-e1c2-4c30-9ed7-71652b77441f}">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextstep" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_nextstep" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{392fcb63-8fd5-48cd-b0e1-37fbdd6fef30}" showlabel="true" visible="true" labelid="{fe1bc852-9c09-411b-9989-f444d53410ae}">
+                        <labels>
+                          <label description="Next Follow-up Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextfollowupdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_nextfollowupdate" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{b5b3bcc5-1c10-4cee-80d6-5bd838d12a72}" name="StageStep31" locklevel="0" expanded="true" visible="false" labelid="{f6e6afc5-5ee6-4b11-a3ba-a2e15a784a32}">
+          <labels>
+            <label description="Close" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{e72be8c9-4782-5592-fe9a-6952ef99f1b3}" name="StageStep31_section1" labelid="{24de9e27-23b8-4e21-8638-9e69673abb3f}">
+                  <labels>
+                    <label description="Close" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{49c1e8ed-8d33-4693-be74-9b81f81b990e}" showlabel="true" visible="true" labelid="{5898433d-053a-43dc-91de-4feb6845ceb9}">
+                        <labels>
+                          <label description="Current Approval" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_currentapproval" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="vn_currentapproval" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a4a9d1f1-4b15-408f-a907-7975852a7be3}" showlabel="true" visible="true" labelid="{46292d38-ff25-474d-a183-806e11a2c24a}">
+                        <labels>
+                          <label description="Expected Close Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_expectedclosedate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_expectedclosedate" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7c6f5c29-cf64-423b-8839-28e727c2ab63}" showlabel="true" visible="true" labelid="{ba87bcd8-ab65-47d3-b46e-bc502b75631f}">
+                        <labels>
+                          <label description="Next Step" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextstep" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="vn_nextstep" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{50c1e0ff-33d1-49d5-bc7c-19245cc9895b}" showlabel="true" visible="true" labelid="{7648603c-9d4f-467c-a4b4-1c146ef20ed4}">
+                        <labels>
+                          <label description="Next Follow-up Date" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_vn_opportunity_vn_opportunitysalesprocess:vn_nextfollowupdate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="vn_nextfollowupdate" relationship="bpf_vn_opportunity_vn_opportunitysalesprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

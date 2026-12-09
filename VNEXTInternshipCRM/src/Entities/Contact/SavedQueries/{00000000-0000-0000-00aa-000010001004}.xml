@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{00000000-0000-0000-00aa-000010001004}</savedqueryid>
+    <queryapi></queryapi>
+    <layoutxml>
+      <grid name="resultset" jump="fullname" select="1" icon="1" preview="1">
+        <row name="result" id="contactid">
+          <cell name="fullname" width="180" />
+          <cell name="parentcustomerid" width="160" />
+          <cell name="emailaddress1" width="200" />
+          <cell name="telephone1" width="120" />
+          <cell name="mobilephone" width="120" />
+          <cell name="jobtitle" width="120" />
+          <cell name="vn_donotcontact" width="110" />
+          <cell name="ownerid" width="120" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="false">
+        <entity name="contact">
+          <attribute name="fullname" />
+          <attribute name="parentcustomerid" />
+          <attribute name="emailaddress1" />
+          <attribute name="telephone1" />
+          <attribute name="mobilephone" />
+          <attribute name="jobtitle" />
+          <attribute name="vn_donotcontact" />
+          <attribute name="ownerid" />
+          <attribute name="contactid" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="fullname" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Contacts" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="V15 - Active Contacts. Full Name ascending." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

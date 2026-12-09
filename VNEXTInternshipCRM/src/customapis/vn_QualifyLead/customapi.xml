@@ -1,0 +1,19 @@
+<customapi uniquename="vn_QualifyLead">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>vn_lead</boundentitylogicalname>
+  <description default="Converts a Contacted lead into an account, contact and opportunity.">
+    <label description="Converts a Contacted lead into an account, contact and opportunity." languagecode="1033" />
+  </description>
+  <displayname default="Qualify Lead">
+    <label description="Qualify Lead" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>vn_QualifyLead</name>
+  <plugintypeid>
+    <plugintypeexportkey>629c5a11-29a2-4310-a7df-4966ce0bf711</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>
