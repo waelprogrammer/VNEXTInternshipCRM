@@ -45,7 +45,7 @@ namespace VnextCrm.Plugins
                 throw new InvalidPluginExecutionException("Only a Contacted lead can be qualified.");
             }
 
-            // BR03: the lead must be ready
+            // the lead must be ready
             RequireText(lead, "vn_companyname", "Company name");
             RequireText(lead, "vn_lastname", "Last name");
             RequireText(lead, "vn_need", "Business need");

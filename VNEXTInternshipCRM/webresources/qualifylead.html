@@ -283,7 +283,7 @@
         document.getElementById("closeDate").value = in30.toISOString().slice(0, 10);
 
 
-        // ===== 3. SHOW THE PICKERS THE CHOSEN PATH NEEDS =====
+        // 3. SHOW THE PICKERS THE CHOSEN PATH NEEDS 
         function selectedPath() {
             // document.querySelector( "..." )   ➜ dawwer bel safha 3a AWWAL element byeshbah el wasf
 
@@ -336,7 +336,7 @@
 
         // 4. CHOOSE ACCOUNT / CONTACT 
         function chooseAccount() {
-            //  lookupObjects give me : byrajje3 3 ashya bas la kel record:
+            //  lookupObjects give me : byraje3 3 ashya bas la kel record:
             // result = [
             //   {
             //     id:         "{FBC4CA2D-...}",       // el Id
@@ -345,12 +345,12 @@
             //   }
             // ]
             Xrm.Utility.lookupObjects({            // open the Dataverse lookup window
-                entityTypes: ["account"],             // list accounts
+                entityTypes: ["account"],            // list accounts
                 defaultEntityType: "account",
                 allowMultiSelect: false          // only one
             }).then(function (result) {
                 if (result.length === 0) { return; }         // rep closed the window without choosing
-
+                
                 // / [{}] / g
                 //   ───── ─
                 //     │   └── g = "global": kel marra byla2iha (mesh bas awwal wa7de)

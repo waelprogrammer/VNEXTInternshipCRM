@@ -1,5 +1,7 @@
 using Microsoft.Xrm.Sdk;
 using Microsoft.Xrm.Sdk.Query;
+using Microsoft.Xrm.Sdk.Messages;
+using System.Linq;
 using System;
 
 namespace VnextCrm.Plugins
@@ -18,6 +20,34 @@ namespace VnextCrm.Plugins
         private const int Won = 100000001;
         private const int Lost = 100000002;
 
+        // approval policy - same values as the environment variables vn_ApprovalAmount / vn_ApprovalDiscount
+        private const decimal ApprovalAmount = 50000m;
+        private const decimal ApprovalDiscount = 10m;
+
+        // vn_approvalrequest.vn_result
+        private const int Approved = 100000001;
+
+        // the internal writer (application user) that may move the BPF bar for the rep
+        // its ID is in the environment variable vn_InternalWriterUserId (set per environment by the admin)
+        // a Custom API has no step, so there is no "Unsecure Configuration" box for it
+        private const string WriterVariable = "vn_InternalWriterUserId";
+
+        // BPF "Opportunity Sales Process" and its stages (IDs created when the BPF was built in M2)
+        private static readonly Guid BpfProcessId = new Guid("7abd63b9-42e8-f111-84e9-6045bd0660c6");
+        private static readonly Guid[] BpfStageIds =
+        {
+            new Guid("5a01a4a0-1ca1-4632-a9e6-76b8d63cfbda"),   // Qualify
+            new Guid("9f2f313c-c688-41bd-9790-f82b3fcb2b54"),   // Develop
+            new Guid("3e3a0bec-01f8-4e4b-9ab3-09576810141f"),   // Propose
+            new Guid("b5b3bcc5-1c10-4cee-80d6-5bd838d12a72"),   // Close
+        };
+
+        // BPF instance status (statuscode)
+        private const int BpfActive = 1;
+        private const int BpfFinished = 2;
+        private const int BpfAborted = 3;
+
+
         public TransitionOpportunity(string unsecureConfiguration, string secureConfiguration)
             : base(typeof(TransitionOpportunity))
         {
@@ -27,6 +57,16 @@ namespace VnextCrm.Plugins
         {
             var context = localPluginContext.PluginExecutionContext;
             IOrganizationService user = localPluginContext.PluginUserService;
+
+            // safe failure if the internal writer is not configured (PDF SR03)
+            Guid writerUserId = GetWriterUserId(user);
+            if (writerUserId == Guid.Empty)
+            {
+                throw new InvalidPluginExecutionException("The internal writer is not configured. Contact the administrator.");
+            }
+
+            // a second connection: same plug-in, but acting as the internal writer (only for the BPF bar)
+            IOrganizationService writer = localPluginContext.OrgSvcFactory.CreateOrganizationService(writerUserId);
 
             // ===== Inputs from the button =====
             EntityReference dealRef = (EntityReference)context.InputParameters["Target"];
@@ -70,17 +110,46 @@ namespace VnextCrm.Plugins
             // Ma3 RowVersion:   1002 ≠ 1001 ➜ ✗ "changed by someone else, reload"
             //                   Rep A byshuf Total 5,000, bi2arrer men jdid ✓
 
+            // From where RowVersion comes :
+            // Kel record bel Dataverse 3ando ra2em version (versionnumber) byekbar 
+            // kel ma 7ada ysayyev el record. Lamma ta3mel Retrieve, Dataverse dayman 
+            // byeb3at hal ra2em ma3 el record, shu ma kenet el columns li talabta. 
+            // El SDK bi7otto automatic bi deal.RowVersion.
+            // user.Retrieve("vn_opportunity", id, new ColumnSet("vn_stage", ...))
+            //         │
+            //         ▼
+            // Entity deal
+            //  ├── deal["vn_stage"]   ➜ li talabto bel ColumnSet
+            //  ├── deal["vn_total"]   ➜ li talabto
+            //  └── deal.RowVersion    ➜ "2649172"   ← byeje la wa7do ma3 kel Retrieve
+            // and the expectedRowVersion that the js send it he get it by webapi to the dataverse so also it take 
+            // a value for it like the retreive here
             if (deal.RowVersion != expectedRowVersion)
             {
                 throw new InvalidPluginExecutionException("This deal was changed by someone else. Reload it and try again.");
             }
 
 
+            // wich stage
             int stage = deal.GetAttributeValue<OptionSetValue>("vn_stage").Value;
+
+            // here the sequence number is important 
+            // because with rowversion we check the edit on just this deal 
+            // but for example the creation of lines is diffrent than the deal 
+            // so we need also to check the lines or anything not related from the deal 
+            // so we use the sequence number to check also for conflict
             int sequence = deal.GetAttributeValue<int>("vn_commandsequence");
+
+            // the current time is used for stageenteredon and lastprogresson
             DateTime now = DateTime.UtcNow;
 
-            // ===== Advance (BR11, BR12, BR13) =====
+            //                           Advance      Advance      Advance
+            // Qualify  ──────────▶ Develop ──────▶ Propose ──────▶ Close
+            //                                                         │
+            //                                               ┌─────────┴─────────┐
+            //                                             Won                  Lost
+            //                                          (button Won)            (button Lost)
+            // Advance
             if (command == "Advance")
             {
                 // Close is the last stage: after it the deal can only be Won or Lost
@@ -94,6 +163,15 @@ namespace VnextCrm.Plugins
 
                 // TargetStage is optional; if the button sends it, it must be exactly the next one
                 // this blocks a skip (Qualify -> Propose) or a going back (Propose -> Develop)
+
+                // el rep yfakker 7alo rayi7 3a mahal, w el deal yrou7 3a mahal tene.
+
+                // example:
+                // Rep A fata7 el deal, shayfo bel Develop
+                // Rep A2 (aw el manager) 3amal Advance ➜ sar Propose
+                // Rep A (3al shashe el 2adime) bikabbes Advance, w fakir rayi7 3a Propose
+                // Bala check: el deal byrou7 3a Close ✘ (mesh li baddo)
+                // Ma3 TargetStage = Propose: el server bi2ul "la2, el jeye Close mesh Propose" ✘ refuse ✔
                 if (context.InputParameters.Contains("TargetStage")
                     && (int)context.InputParameters["TargetStage"] != nextStage)
                 {
@@ -113,10 +191,321 @@ namespace VnextCrm.Plugins
                 update["vn_lastprogresson"] = now;                     // real progress -> not stale anymore (V08)
                 update["vn_commandsequence"] = sequence + 1;           // one more command done on this deal
                 SaveDeal(user, update, expectedRowVersion);
+                SyncBpf(writer, deal.Id, nextStage, BpfActive);     // move the bar to the new stage
 
                 SetOutput(context, nextStage, 100000000, sequence + 1); // still Open
                 return;
             }
+
+            // ===== Won (BR20, BR22) =====
+            if (command == "Won")
+            {
+                // the customer decides only at the end of the pipeline
+                if (stage != Close)
+                {
+                    throw new InvalidPluginExecutionException("A deal can be Won only from the Close stage.");
+                }
+
+                // a won deal must still have a real priced offer (positive Total + positive line)
+                CheckReadyForPropose(user, deal);
+
+                string comments = GetCloseComments(context);
+                DateTime closeDate = GetCloseDate(context, deal, now);
+                CheckApprovalForWon(user, deal);
+
+                // close the deal: Inactive / Won, and freeze the sale amount
+                Money total = deal.GetAttributeValue<Money>("vn_total");
+                Entity update = new Entity("vn_opportunity", deal.Id);
+                update["statecode"] = new OptionSetValue(1);            // 1 = Inactive (closed)
+                update["statuscode"] = new OptionSetValue(Won);
+                update["vn_probability"] = 100;
+                update["vn_closedamount"] = new Money(total.Value);     // the amount we sold for
+                update["vn_actualclosedate"] = closeDate;
+                update["vn_closecomments"] = comments;
+                update["vn_lastprogresson"] = now;
+                update["vn_commandsequence"] = sequence + 1;
+                SaveDeal(user, update, expectedRowVersion);
+                SyncBpf(writer, deal.Id, stage, BpfFinished);       // close the bar: Finished
+
+                SetOutput(context, stage, Won, sequence + 1);
+                return;
+            }
+
+            // ===== Lost (BR23) =====
+            // from ANY open stage: the customer can say no at any time
+            if (command == "Lost")
+            {
+                // one of the 6 loss reasons: Price, Timing, Competitor, No Budget, No Decision, Other
+                int lossReason = context.InputParameters.Contains("LossReason")
+                    ? (int)context.InputParameters["LossReason"]
+                    : 0;
+                if (lossReason < 100000000 || lossReason > 100000005)
+                {
+                    throw new InvalidPluginExecutionException("Choose a valid loss reason.");
+                }
+
+                // reason of the close
+                string comments = GetCloseComments(context);
+                DateTime closeDate = GetCloseDate(context, deal, now);
+
+                // close the deal: Inactive / Lost; no money was made, but the proposed Total stays for history
+                Entity update = new Entity("vn_opportunity", deal.Id);
+                update["statecode"] = new OptionSetValue(1); // 1 = Inactive (closed)
+                update["statuscode"] = new OptionSetValue(Lost);
+                update["vn_probability"] = 0;
+                update["vn_closedamount"] = new Money(0);
+                update["vn_lossreason"] = new OptionSetValue(lossReason);
+                update["vn_actualclosedate"] = closeDate;
+                update["vn_closecomments"] = comments;
+                update["vn_commandsequence"] = sequence + 1;
+                SaveDeal(user, update, expectedRowVersion);
+                SyncBpf(writer, deal.Id, stage, BpfAborted);        // close the bar: Aborted
+
+                SetOutput(context, stage, Lost, sequence + 1);
+                return;
+            }
+        }
+
+        // ===== Readiness checks (BR12) =====
+
+        // Develop: the rep knows WHO decides, WHAT they need and the NEXT step
+        private static void CheckReadyForDevelop(IOrganizationService user, Entity deal)
+        {
+            // empty or only spaces = not filled
+            if (string.IsNullOrWhiteSpace(deal.GetAttributeValue<string>("vn_need"))
+                || string.IsNullOrWhiteSpace(deal.GetAttributeValue<string>("vn_decisionmaker"))
+                || string.IsNullOrWhiteSpace(deal.GetAttributeValue<string>("vn_nextstep")))
+            {
+                throw new InvalidPluginExecutionException("To enter Develop, fill Need, Decision-Maker and Next Step.");
+            }
+
+            // we check now the contact info about this deal 
+            EntityReference contactRef = deal.GetAttributeValue<EntityReference>("vn_primarycontact"); // get the contact
+            EntityReference accountRef = deal.GetAttributeValue<EntityReference>("vn_account"); // get the account
+            // now retreive information about this contact
+            Entity contact = user.Retrieve("contact", contactRef.Id, new ColumnSet("statecode", "parentcustomerid"));
+            // account of the contact
+            EntityReference contactCompany = contact.GetAttributeValue<EntityReference>("parentcustomerid");
+
+            // the deal is related to an account 
+            // and also the contact in this deal is related to an account (parentcustomerid)
+            // so bothe must be the same 
+            // the contact must still be active AND still work for the deal's account
+            if (contact.GetAttributeValue<OptionSetValue>("statecode").Value != 0
+                || contactCompany == null || contactCompany.Id != accountRef.Id)
+            {
+                throw new InvalidPluginExecutionException("The Primary Contact must be active and belong to the deal's account.");
+            }
+        }
+        // Propose: there is a real priced offer to send
+        private static void CheckReadyForPropose(IOrganizationService user, Entity deal)
+        {
+            // Total is money, so we read it as Money and check its Value
+            Money total = deal.GetAttributeValue<Money>("vn_total");
+            if (total == null || total.Value <= 0) // have .value because Money is a class
+            {
+                throw new InvalidPluginExecutionException("To enter Propose, the deal Total must be greater than zero.");
+            }
+
+            // look for ONE active line of this deal with a positive net amount
+            // TopCount = 1: we only need to know it exists, not read all lines
+            QueryExpression query = new QueryExpression("vn_opportunityline"); // table opportunityline
+            query.ColumnSet = new ColumnSet("vn_opportunitylineid"); // the id column
+            query.Criteria.AddCondition("vn_opportunity", ConditionOperator.Equal, deal.Id);// only lines of this deal
+            query.Criteria.AddCondition("statecode", ConditionOperator.Equal, 0); // only active lines
+            query.Criteria.AddCondition("vn_netamount", ConditionOperator.GreaterThan, 0m);
+            query.TopCount = 1;
+
+            if (user.RetrieveMultiple(query).Entities.Count == 0)
+            {
+                throw new InvalidPluginExecutionException("To enter Propose, add at least one product line with a positive amount.");
+            }
+
+            // the text of the offer
+            if (string.IsNullOrWhiteSpace(deal.GetAttributeValue<string>("vn_proposalsummary")))
+            {
+                throw new InvalidPluginExecutionException("To enter Propose, fill the Proposal Summary.");
+            }
+        }
+        // Close: we know when the customer will decide
+        private static void CheckReadyForClose(Entity deal)
+        {
+            // Date only column -> DateTime? (? = can be empty)
+            if (deal.GetAttributeValue<DateTime?>("vn_expectedclosedate") == null)
+            {
+                throw new InvalidPluginExecutionException("To enter Close, fill the Expected Close Date.");
+            }
+        }
+
+        // ===== Probability from stage (BR13) =====
+        // the server sets it, the rep never types it
+        private static int ProbabilityOf(int stage)
+        {
+            if (stage == Develop) return 30;
+            if (stage == Propose) return 60;
+            if (stage == Close) return 90;
+            return 10; // Qualify
+        }
+
+        // ===== Inputs of Won / Lost =====
+
+        // comments are required to close: why we won or lost
+        private static string GetCloseComments(IPluginExecutionContext context)
+        {
+            string comments = context.InputParameters.Contains("Comments")
+                ? (string)context.InputParameters["Comments"]
+                : null;
+
+            if (string.IsNullOrWhiteSpace(comments))
+            {
+                throw new InvalidPluginExecutionException("Write a comment to close the deal.");
+            }
+            return comments.Trim();
+        }
+
+        // the real close day: not before the deal was created, not in the future
+        private static DateTime GetCloseDate(IPluginExecutionContext context, Entity deal, DateTime now)
+        {
+            if (!context.InputParameters.Contains("ActualCloseDate"))
+            {
+                throw new InvalidPluginExecutionException("Choose the actual close date.");
+            }
+
+            // the close date that the deal be closed 
+            DateTime closeDate = ((DateTime)context.InputParameters["ActualCloseDate"]).Date;
+            // the day the deal was created 
+            DateTime createdDay = deal.GetAttributeValue<DateTime>("createdon").Date;
+
+            // choose the date and i compare it with the date of creation it must be greater 
+            // than it and also before today yes
+            if (closeDate < createdDay || closeDate > now.Date)
+            {
+                throw new InvalidPluginExecutionException("The close date must be between the deal creation date and today.");
+            }
+            return closeDate;
+        }
+
+        // ===== Approval for Won =====
+        // big deal or big discount -> a manager must have approved the CURRENT request
+        private static void CheckApprovalForWon(IOrganizationService user, Entity deal)
+        {
+            decimal total = deal.GetAttributeValue<Money>("vn_total").Value;
+            decimal maxDiscount = deal.GetAttributeValue<decimal>("vn_maxdiscount");
+
+            // if the deal need approval or not
+            bool needsApproval = total >= ApprovalAmount || maxDiscount > ApprovalDiscount;
+            if (!needsApproval)
+            {
+                return; // small deal: no approval needed
+            }
+
+            // the deal points to its current approval request (vn_currentapproval)
+            EntityReference current = deal.GetAttributeValue<EntityReference>("vn_currentapproval");
+            if (current == null)
+            {
+                throw new InvalidPluginExecutionException("This deal needs a manager approval before it can be Won.");
+            }
+
+            // get the information about this approval the result of it to check it
+            Entity request = user.Retrieve("vn_approvalrequest", current.Id, new ColumnSet("vn_result"));
+            OptionSetValue result = request.GetAttributeValue<OptionSetValue>("vn_result");
+            if (result == null || result.Value != Approved)
+            {
+                throw new InvalidPluginExecutionException("The current approval request is not Approved yet.");
+            }
+        }
+
+        // ===== Save with concurrency =====
+        // the server checks the version AGAIN at save time:
+        // if someone saved the deal between our check and this save -> Dataverse refuses it
+        private static void SaveDeal(IOrganizationService user, Entity update, string expectedRowVersion)
+        {
+            update.RowVersion = expectedRowVersion;// the version the rep saw
+            UpdateRequest request = new UpdateRequest
+            {
+                Target = update,  // what to save
+                ConcurrencyBehavior = ConcurrencyBehavior.IfRowVersionMatches   // only if the version is still the same
+            };
+            user.Execute(request);
+        }
+
+        // ===== Internal writer ID (environment variable) =====
+        // current value first, else the default value; empty or not a GUID -> Guid.Empty
+        private static Guid GetWriterUserId(IOrganizationService user)
+        {
+            QueryExpression query = new QueryExpression("environmentvariabledefinition");
+            query.ColumnSet = new ColumnSet("defaultvalue");
+            query.Criteria.AddCondition("schemaname", ConditionOperator.Equal, WriterVariable);
+            LinkEntity value = query.AddLink("environmentvariablevalue", "environmentvariabledefinitionid",
+                "environmentvariabledefinitionid", JoinOperator.LeftOuter);
+            value.Columns = new ColumnSet("value");
+            value.EntityAlias = "v";
+
+            Entity definition = user.RetrieveMultiple(query).Entities.FirstOrDefault();
+            if (definition == null)
+            {
+                return Guid.Empty;
+            }
+
+            AliasedValue current = definition.GetAttributeValue<AliasedValue>("v.value");
+            string text = current != null ? (string)current.Value : definition.GetAttributeValue<string>("defaultvalue");
+
+            Guid id;
+            return Guid.TryParse(text, out id) ? id : Guid.Empty;
+        }
+
+        // ===== BPF sync =====
+        // the bar on top of the form must show the same stage as vn_stage (no divergence)
+        private static void SyncBpf(IOrganizationService writer, Guid dealId, int stage, int bpfStatus)
+        {
+            // Qualify = 100000000 -> index 0, Develop -> 1 ...
+            int index = stage - Qualify;
+            Guid activeStage = BpfStageIds[index];
+
+            // path = every stage from Qualify up to the current one
+            string[] path = new string[index + 1];
+            for (int i = 0; i <= index; i++) { path[i] = BpfStageIds[i].ToString(); }
+
+            // find the bar record of this deal
+            QueryExpression query = new QueryExpression("vn_opportunitysalesprocess");
+            query.ColumnSet = new ColumnSet("businessprocessflowinstanceid");
+            query.Criteria.AddCondition("bpf_vn_opportunityid", ConditionOperator.Equal, dealId);
+            query.TopCount = 1;
+            Entity found = writer.RetrieveMultiple(query).Entities.FirstOrDefault();
+
+            Entity bar = new Entity("vn_opportunitysalesprocess");
+            bar["activestageid"] = new EntityReference("processstage", activeStage);
+            bar["traversedpath"] = string.Join(",", path);
+
+            if (found == null)
+            {
+                // the deal was never opened in the form: create its bar now
+                bar["bpf_vn_opportunityid"] = new EntityReference("vn_opportunity", dealId);
+                bar["processid"] = new EntityReference("workflow", BpfProcessId);
+                bar.Id = writer.Create(bar);
+            }
+            else
+            {
+                bar.Id = found.Id;
+                writer.Update(bar);
+            }
+
+            // Won -> Finished, Lost -> Aborted
+            if (bpfStatus != BpfActive)
+            {
+                Entity close = new Entity("vn_opportunitysalesprocess", bar.Id);
+                close["statecode"] = new OptionSetValue(1);
+                close["statuscode"] = new OptionSetValue(bpfStatus);
+                writer.Update(close);
+            }
+        }
+        // ===== Answer to the button =====
+        private static void SetOutput(IPluginExecutionContext context, int stage, int statusReason, int sequence)
+        {
+            context.OutputParameters["Stage"] = stage;
+            context.OutputParameters["StatusReason"] = statusReason;     // Open / Won / Lost
+            context.OutputParameters["CommandSequence"] = sequence;
+            context.OutputParameters["CorrelationId"] = context.CorrelationId.ToString();  // to find this call in the logs
         }
     }
 }

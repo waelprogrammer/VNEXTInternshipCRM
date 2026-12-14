@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Role id="{7a3d2202-22f7-f111-a2d0-6045bd0660c6}" name="VN Internal Writer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsCustomizable>1</IsCustomizable>
+  <IsAutoAssigned>0</IsAutoAssigned>
+  <Description>Technical identity used by VNEXT plug-ins for narrowly scoped nested writes (BPF instance). Not a business persona.</Description>
+  <RolePrivileges>
+    <RolePrivilege name="prvAppendTovn_Opportunity" level="Global" />
+    <RolePrivilege name="prvAppendTovn_opportunitysalesprocess" level="Global" />
+    <RolePrivilege name="prvAppendvn_opportunitysalesprocess" level="Global" />
+    <RolePrivilege name="prvCreateSharePointData" level="Global" />
+    <RolePrivilege name="prvCreatevn_opportunitysalesprocess" level="Global" />
+    <RolePrivilege name="prvReadPluginAssembly" level="Global" />
+    <RolePrivilege name="prvReadPluginType" level="Global" />
+    <RolePrivilege name="prvReadSdkMessage" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStep" level="Global" />
+    <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
+    <RolePrivilege name="prvReadSharePointData" level="Global" />
+    <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadvn_Opportunity" level="Global" />
+    <RolePrivilege name="prvReadvn_opportunitysalesprocess" level="Global" />
+    <RolePrivilege name="prvReadWorkflow" level="Global" />
+    <RolePrivilege name="prvWriteSharePointData" level="Global" />
+    <RolePrivilege name="prvWritevn_opportunitysalesprocess" level="Global" />
+  </RolePrivileges>
+</Role>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26104.168" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26104.168" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26104.00168">
+<ImportExportXml version="9.2.26111.171" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26111.171" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26111.00171">
   <SolutionManifest>
     <UniqueName>VNEXTInternshipCRM</UniqueName>
     <LocalizedNames>
@@ -95,6 +95,7 @@
       <RootComponent type="1" schemaName="vn_opportunitysalesprocess" behavior="0" />
       <RootComponent type="1" schemaName="vn_product" behavior="0" />
       <RootComponent type="20" id="{1f20f270-0ceb-f111-84e9-6045bd0660c6}" behavior="0" />
+      <RootComponent type="20" id="{7a3d2202-22f7-f111-a2d0-6045bd0660c6}" behavior="0" />
       <RootComponent type="20" id="{96e80223-8aea-f111-84e9-6045bd0660c6}" behavior="0" />
       <RootComponent type="20" id="{a386d85c-18eb-f111-84e9-6045bd0660c6}" behavior="0" />
       <RootComponent type="29" id="{7abd63b9-42e8-f111-84e9-6045bd0660c6}" behavior="0" />
@@ -113,7 +114,7 @@
     <MissingDependencies>
       <MissingDependency>
         <Required type="60" displayName="Task" parentDisplayName="Task" solution="msdynce_Activities (9.0.1.2033)" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}">
-          <package appName="msdynce_Activities" version="9.0.26104.261124003">msdynce_EnableUCIByDefault (9.0.26104.261124003)</package>
+          <package appName="msdynce_Activities" version="9.0.26111.261124004">msdynce_EnableUCIByDefault (9.0.26111.261124004)</package>
         </Required>
         <Dependent type="60" displayName="Task" parentDisplayName="Task" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}" />
       </MissingDependency>
@@ -131,7 +132,7 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Phone Call" parentDisplayName="Phone Call" solution="msdynce_Activities (9.0.1.2033)" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}">
-          <package appName="msdynce_Activities" version="9.0.26104.261124003">msdynce_EnableUCIByDefault (9.0.26104.261124003)</package>
+          <package appName="msdynce_Activities" version="9.0.26111.261124004">msdynce_EnableUCIByDefault (9.0.26111.261124004)</package>
         </Required>
         <Dependent type="60" displayName="Phone Call" parentDisplayName="Phone Call" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}" />
       </MissingDependency>

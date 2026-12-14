@@ -7,7 +7,7 @@ function showDncBanner(executionContext) {
     var dnc = formContext.getAttribute("vn_donotcontact").getValue();
 
     if (dnc === true) {
-        // yellow bar on top of the form; "dnc" is its id so we can remove it later
+        // yellow bar on top of the form; "dnc" is its id so we can remove it later // dnc : id for this notfication
         formContext.ui.setFormNotification("Do Not Contact: do not call or email this contact.", "WARNING", "dnc");
     } else {
         // DNC is off -> remove the bar if it was shown

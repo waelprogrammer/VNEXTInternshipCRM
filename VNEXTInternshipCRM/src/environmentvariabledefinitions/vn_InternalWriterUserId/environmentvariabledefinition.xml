@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="vn_InternalWriterUserId">
+  <description default="systemuserid of the VNEXT CRM Internal Writer application user. Set per environment.">
+    <label description="systemuserid of the VNEXT CRM Internal Writer application user. Set per environment." languagecode="1033" />
+  </description>
+  <displayname default="Internal Writer User Id">
+    <label description="Internal Writer User Id" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>
