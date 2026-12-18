@@ -109,6 +109,7 @@
       <RootComponent type="61" schemaName="vn_/js/qualify.js" behavior="0" />
       <RootComponent type="62" schemaName="vn_VNEXTSalesCRM" behavior="0" />
       <RootComponent type="80" schemaName="vn_VNEXTSalesCRM" behavior="0" />
+      <RootComponent type="91" id="{ee20d118-850d-4ffe-80c7-285e54812bc0}" schemaName="VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" behavior="0" />
       <RootComponent type="92" id="{5b89bc31-f4ef-f111-84eb-6045bd0660c6}" behavior="0" />
       <RootComponent type="92" id="{ba42bf2b-f4ef-f111-84eb-6045bd0660c6}" behavior="0" />
     </RootComponents>
@@ -142,22 +143,6 @@
           <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
         </Required>
         <Dependent type="80" schemaName="vn_VNEXTSalesCRM" displayName="VNEXT Sales CRM" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VnextCrm.Plugins.LeadLifecycle, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" displayName="VnextCrm.Plugins.LeadLifecycle" solution="Active" id="{b8f0ead4-e7fe-4a8c-beaa-e2e0c8990dda}" />
-        <Dependent type="92" id="{5b89bc31-f4ef-f111-84eb-6045bd0660c6}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VnextCrm.Plugins.LeadLifecycle, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" displayName="VnextCrm.Plugins.LeadLifecycle" solution="Active" id="{b8f0ead4-e7fe-4a8c-beaa-e2e0c8990dda}" />
-        <Dependent type="92" id="{ba42bf2b-f4ef-f111-84eb-6045bd0660c6}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VnextCrm.Plugins.QualifyLead, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" displayName="VnextCrm.Plugins.QualifyLead" solution="Active" id="{629c5a11-29a2-4310-a7df-4966ce0bf711}" />
-        <Dependent type="CustomAPI" displayName="vn_QualifyLead" id.uniquename="vn_QualifyLead" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="90" schemaName="VnextCrm.Plugins.TransitionOpportunity, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" displayName="VnextCrm.Plugins.TransitionOpportunity" solution="Active" id="{a48ff538-5ffa-f111-a2d0-6045bd0660c6}" />
-        <Dependent type="CustomAPI" displayName="vn_TransitionOpportunity" id.uniquename="vn_TransitionOpportunity" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.AppendSelected!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AppendSelected!1">

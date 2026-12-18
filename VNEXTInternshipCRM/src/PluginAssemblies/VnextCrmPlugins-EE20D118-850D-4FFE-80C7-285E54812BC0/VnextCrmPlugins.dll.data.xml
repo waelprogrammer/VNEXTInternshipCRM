@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PluginAssembly FullName="VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginAssemblyId="ee20d118-850d-4ffe-80c7-285e54812bc0" CustomizationLevel="1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <IsolationMode>2</IsolationMode>
+  <SourceType>0</SourceType>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <FileName>/PluginAssemblies/VnextCrmPlugins-EE20D118-850D-4FFE-80C7-285E54812BC0/VnextCrmPlugins.dll</FileName>
+  <PluginTypes>
+    <PluginType AssemblyQualifiedName="VnextCrm.Plugins.LeadLifecycle, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="b8f0ead4-e7fe-4a8c-beaa-e2e0c8990dda" Name="VnextCrm.Plugins.LeadLifecycle">
+      <FriendlyName>94df72f2-66d1-40bb-b8df-a503062b0721</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="VnextCrm.Plugins.MasterDataValidation, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="092690ac-89a9-466d-8935-c50a712d4e0d" Name="VnextCrm.Plugins.MasterDataValidation">
+      <FriendlyName>bd31a211-212f-431c-b406-99679db80aba</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="VnextCrm.Plugins.QualifyLead, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="629c5a11-29a2-4310-a7df-4966ce0bf711" Name="VnextCrm.Plugins.QualifyLead">
+      <FriendlyName>d061f930-cfbf-489e-9ce5-f3b62bfa2cc5</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="VnextCrm.Plugins.TransitionOpportunity, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="a48ff538-5ffa-f111-a2d0-6045bd0660c6" Name="VnextCrm.Plugins.TransitionOpportunity">
+      <FriendlyName>TransitionOpportunity</FriendlyName>
+    </PluginType>
+  </PluginTypes>
+</PluginAssembly>
