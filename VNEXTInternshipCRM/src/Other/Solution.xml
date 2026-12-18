@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26111.171" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26111.171" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26111.00171">
+<ImportExportXml version="9.2.26112.167" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.167" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00167">
   <SolutionManifest>
     <UniqueName>VNEXTInternshipCRM</UniqueName>
     <LocalizedNames>
@@ -102,6 +102,7 @@
       <RootComponent type="300" schemaName="vn_vnextsalescrmdefaultcommandlibrary_d1975" behavior="0" />
       <RootComponent type="60" id="{13ba374e-1ae8-f111-84e9-6045bd0660c6}" behavior="0" />
       <RootComponent type="60" id="{ff5173a6-19e8-f111-84e9-6045bd0660c6}" behavior="0" />
+      <RootComponent type="61" schemaName="vn_/html/closedialog.html" behavior="0" />
       <RootComponent type="61" schemaName="vn_/html/qualifylead.html" behavior="0" />
       <RootComponent type="61" schemaName="vn_/js/commands.js" behavior="0" />
       <RootComponent type="61" schemaName="vn_/js/contact.js" behavior="0" />
@@ -114,25 +115,25 @@
     <MissingDependencies>
       <MissingDependency>
         <Required type="60" displayName="Task" parentDisplayName="Task" solution="msdynce_Activities (9.0.1.2033)" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}">
-          <package appName="msdynce_Activities" version="9.0.26111.261124004">msdynce_EnableUCIByDefault (9.0.26111.261124004)</package>
+          <package appName="msdynce_Activities" version="9.0.26112.261124005">msdynce_EnableUCIByDefault (9.0.26112.261124005)</package>
         </Required>
         <Dependent type="60" displayName="Task" parentDisplayName="Task" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Contact" parentDisplayName="Contact" solution="msdynce_AppCommon (9.0.4.0066)" id="{1fed44d1-ae68-4a41-bd2b-f13acac4acfa}">
-          <package appName="msdynce_AppCommon" version="9.0.26103.10002">msdynce_AppCommonAnchor (9.0.26103.10002)</package>
+          <package appName="msdynce_AppCommon" version="9.0.26112.10001">msdynce_AppCommonAnchor (9.0.26112.10001)</package>
         </Required>
         <Dependent type="60" displayName="Contact" parentDisplayName="Contact" id="{1fed44d1-ae68-4a41-bd2b-f13acac4acfa}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Account" parentDisplayName="Account" solution="msdynce_AppCommon (9.0.4.0066)" id="{8448b78f-8f42-454e-8e2a-f8196b0419af}">
-          <package appName="msdynce_AppCommon" version="9.0.26103.10002">msdynce_AppCommonAnchor (9.0.26103.10002)</package>
+          <package appName="msdynce_AppCommon" version="9.0.26112.10001">msdynce_AppCommonAnchor (9.0.26112.10001)</package>
         </Required>
         <Dependent type="60" displayName="Account" parentDisplayName="Account" id="{8448b78f-8f42-454e-8e2a-f8196b0419af}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Phone Call" parentDisplayName="Phone Call" solution="msdynce_Activities (9.0.1.2033)" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}">
-          <package appName="msdynce_Activities" version="9.0.26111.261124004">msdynce_EnableUCIByDefault (9.0.26111.261124004)</package>
+          <package appName="msdynce_Activities" version="9.0.26112.261124005">msdynce_EnableUCIByDefault (9.0.26112.261124005)</package>
         </Required>
         <Dependent type="60" displayName="Phone Call" parentDisplayName="Phone Call" id="{a91390a5-99bb-4d10-9eee-3a5c87f841f1}" />
       </MissingDependency>
@@ -153,6 +154,10 @@
       <MissingDependency>
         <Required type="90" schemaName="VnextCrm.Plugins.QualifyLead, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" displayName="VnextCrm.Plugins.QualifyLead" solution="Active" id="{629c5a11-29a2-4310-a7df-4966ce0bf711}" />
         <Dependent type="CustomAPI" displayName="vn_QualifyLead" id.uniquename="vn_QualifyLead" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="90" schemaName="VnextCrm.Plugins.TransitionOpportunity, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" displayName="VnextCrm.Plugins.TransitionOpportunity" solution="Active" id="{a48ff538-5ffa-f111-a2d0-6045bd0660c6}" />
+        <Dependent type="CustomAPI" displayName="vn_TransitionOpportunity" id.uniquename="vn_TransitionOpportunity" />
       </MissingDependency>
       <MissingDependency>
         <Required type="appactionrule" displayName="msdyn_Mscrm.AppendSelected!1" solution="msdyn_SystemAppActions (9.1.0.57)" id.uniquename="msdyn_Mscrm.AppendSelected!1">

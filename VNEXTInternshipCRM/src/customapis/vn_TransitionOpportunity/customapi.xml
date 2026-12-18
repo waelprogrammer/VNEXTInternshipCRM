@@ -1,0 +1,19 @@
+<customapi uniquename="vn_TransitionOpportunity">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>vn_opportunity</boundentitylogicalname>
+  <description default="Advance, Won or Lost on one opportunity (EXT11)">
+    <label description="Advance, Won or Lost on one opportunity (EXT11)" languagecode="1033" />
+  </description>
+  <displayname default="Transition Opportunity">
+    <label description="Transition Opportunity" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>vn_TransitionOpportunity</name>
+  <plugintypeid>
+    <plugintypeexportkey>a48ff538-5ffa-f111-a2d0-6045bd0660c6</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

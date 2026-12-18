@@ -439,6 +439,16 @@
           </row>
         </rows>
       </footer>
+      <formLibraries>
+        <Library name="vn_/js/commands.js" libraryUniqueId="{906b0381-8994-4738-9340-d75317fcac6f}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="VN.Commands.onLoad" libraryName="vn_/js/commands.js" handlerUniqueId="{1a4ece7d-1305-43df-8b35-aceb1bcd5931}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>

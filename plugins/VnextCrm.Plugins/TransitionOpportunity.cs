@@ -34,13 +34,10 @@ namespace VnextCrm.Plugins
 
         // BPF "Opportunity Sales Process" and its stages (IDs created when the BPF was built in M2)
         private static readonly Guid BpfProcessId = new Guid("7abd63b9-42e8-f111-84e9-6045bd0660c6");
-        private static readonly Guid[] BpfStageIds =
-        {
-            new Guid("5a01a4a0-1ca1-4632-a9e6-76b8d63cfbda"),   // Qualify
-            new Guid("9f2f313c-c688-41bd-9790-f82b3fcb2b54"),   // Develop
-            new Guid("3e3a0bec-01f8-4e4b-9ab3-09576810141f"),   // Propose
-            new Guid("b5b3bcc5-1c10-4cee-80d6-5bd838d12a72"),   // Close
-        };
+        private static readonly Guid QualifyStageId = new Guid("5a01a4a0-1ca1-4632-a9e6-76b8d63cfbda");
+        private static readonly Guid DevelopStageId = new Guid("9f2f313c-c688-41bd-9790-f82b3fcb2b54");
+        private static readonly Guid ProposeStageId = new Guid("3e3a0bec-01f8-4e4b-9ab3-09576810141f");
+        private static readonly Guid CloseStageId = new Guid("b5b3bcc5-1c10-4cee-80d6-5bd838d12a72");
 
         // BPF instance status (statuscode)
         private const int BpfActive = 1;
@@ -458,29 +455,37 @@ namespace VnextCrm.Plugins
         // the bar on top of the form must show the same stage as vn_stage (no divergence)
         private static void SyncBpf(IOrganizationService writer, Guid dealId, int stage, int bpfStatus)
         {
-            // Qualify = 100000000 -> index 0, Develop -> 1 ...
-            int index = stage - Qualify;
-            Guid activeStage = BpfStageIds[index];
+            // the stage the bar must show (the ID of that stage in the BPF)
+            Guid activeStage;
+            if (stage == Qualify) { activeStage = QualifyStageId; }
+            else if (stage == Develop) { activeStage = DevelopStageId; }
+            else if (stage == Propose) { activeStage = ProposeStageId; }
+            else { activeStage = CloseStageId; }
 
-            // path = every stage from Qualify up to the current one
-            string[] path = new string[index + 1];
-            for (int i = 0; i <= index; i++) { path[i] = BpfStageIds[i].ToString(); }
+            // path = every stage from Qualify up to the current one, separated by commas
+            string path = QualifyStageId.ToString();
+            if (stage >= Develop) { path = path + "," + DevelopStageId; }
+            if (stage >= Propose) { path = path + "," + ProposeStageId; }
+            if (stage >= Close) { path = path + "," + CloseStageId; }
 
-            // find the bar record of this deal
+            // get the record of this deal in the BPF table (vn_opportunitysalesprocess) if it exists
             QueryExpression query = new QueryExpression("vn_opportunitysalesprocess");
             query.ColumnSet = new ColumnSet("businessprocessflowinstanceid");
             query.Criteria.AddCondition("bpf_vn_opportunityid", ConditionOperator.Equal, dealId);
             query.TopCount = 1;
-            Entity found = writer.RetrieveMultiple(query).Entities.FirstOrDefault();
+            Entity found = writer.RetrieveMultiple(query).Entities.FirstOrDefault();// FirstOrDefault: if no record found, return null instead of throwing an exception
 
+            // create or update the record 
             Entity bar = new Entity("vn_opportunitysalesprocess");
-            bar["activestageid"] = new EntityReference("processstage", activeStage);
-            bar["traversedpath"] = string.Join(",", path);
+            bar["activestageid"] = new EntityReference("processstage", activeStage);// wich stage we are fill it
+            bar["traversedpath"] = path;// the path of this deal stage
 
+            // if we dont find it we create it
             if (found == null)
             {
-                // the deal was never opened in the form: create its bar now
                 bar["bpf_vn_opportunityid"] = new EntityReference("vn_opportunity", dealId);
+                // processid howwe el lookup men el nuskha lal template(BPF). Ya3ne 2ul la el shrit: 
+                // "enta nuskha men Opportunity Sales Process
                 bar["processid"] = new EntityReference("workflow", BpfProcessId);
                 bar.Id = writer.Create(bar);
             }
@@ -491,11 +496,19 @@ namespace VnextCrm.Plugins
             }
 
             // Won -> Finished, Lost -> Aborted
+            // Advance: the bar stays Active, so skip this
             if (bpfStatus != BpfActive)
             {
+                // Empty record pointing to the same bar we created/updated above
                 Entity close = new Entity("vn_opportunitysalesprocess", bar.Id);
+
+                // 1 = Inactive: the deal is closed, so the bar must not look active
                 close["statecode"] = new OptionSetValue(1);
+
+                // 2 = Finished (Won), 3 = Aborted (Lost)
                 close["statuscode"] = new OptionSetValue(bpfStatus);
+
+                // Writer, because the rep has no write access on the bar table
                 writer.Update(close);
             }
         }

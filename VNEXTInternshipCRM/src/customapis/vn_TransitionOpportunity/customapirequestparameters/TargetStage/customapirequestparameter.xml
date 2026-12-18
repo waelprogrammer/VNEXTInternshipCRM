@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="TargetStage">
+  <description default="Advance only: the stage the rep expects next">
+    <label description="Advance only: the stage the rep expects next" languagecode="1033" />
+  </description>
+  <displayname default="TargetStage">
+    <label description="TargetStage" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>vn_TransitionOpportunity.TargetStage</name>
+  <type>7</type>
+</customapirequestparameter>

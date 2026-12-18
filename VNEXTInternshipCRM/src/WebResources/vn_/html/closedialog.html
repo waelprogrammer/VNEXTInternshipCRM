@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Close Deal</title>
+    <style>
+        /* Same look as qualifylead.html */
+        * { box-sizing: border-box; }
+
+        /* The page: header on top, fields in the middle, buttons at the bottom */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+            color: #242424;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Title area */
+        .header { padding: 20px 24px 12px; border-bottom: 1px solid #e0e0e0; }
+        .header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+        .header p { margin: 4px 0 0; color: #616161; font-size: 13px; }
+
+        /* Fields area (scrolls if the dialog is small) */
+        .content { flex: 1; overflow-y: auto; padding: 16px 24px; }
+
+        /* One field = label + input */
+        .field { margin-bottom: 14px; }
+        .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+        .field label .req { color: #c50f1f; }   /* the red * */
+
+        /* Same style for text box, date, list */
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 6px 10px;
+            font: inherit;
+            border: 1px solid #d1d1d1;
+            border-bottom-color: #616161;
+            border-radius: 4px;
+        }
+        .field textarea { height: 110px; resize: vertical; }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none;
+            border-bottom: 2px solid #0f6cbd;
+        }
+
+        /* Hidden until we need it (Loss reason in Won mode) */
+        .hidden { display: none; }
+
+        /* Red banner for errors */
+        #error {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 4px;
+            background: #fde7e9;
+            color: #a4262c;
+            border-left: 4px solid #c50f1f;
+        }
+
+        /* Buttons area */
+        .footer {
+            padding: 12px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        button {
+            height: 32px;
+            padding: 0 20px;
+            font: inherit;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #cancelBtn { background: #fff; border: 1px solid #d1d1d1; color: #242424; }
+        #okBtn { background: #0f6cbd; border: 1px solid #0f6cbd; color: #fff; }
+    </style>
+</head>
+
+<body>
+
+    <!-- Title: Won by default; the script changes it for Lost -->
+    <div class="header">
+        <h1 id="title">Close as Won</h1>
+        <p id="subtitle">The deal closes with its Total as the closed amount.</p>
+    </div>
+
+    <div class="content">
+        <!-- Lost only: why we lost (values = the vn_lossreason choices) -->
+        <div id="reasonField" class="field hidden">
+            <label for="lossReason">Loss reason <span class="req">*</span></label>
+            <select id="lossReason">
+                <option value="">Choose a reason</option>
+                <option value="100000000">Price</option>
+                <option value="100000001">Timing</option>
+                <option value="100000002">Competitor</option>
+                <option value="100000003">No Budget</option>
+                <option value="100000004">No Decision</option>
+                <option value="100000005">Other</option>
+            </select>
+        </div>
+
+        <!-- Won and Lost: the real day the deal ended -->
+        <div class="field">
+            <label for="closeDate">Actual close date <span class="req">*</span></label>
+            <input id="closeDate" type="date" />
+        </div>
+
+        <!-- Won and Lost: why (the plugin refuses an empty comment) -->
+        <div class="field">
+            <label for="comments">Comments <span class="req">*</span></label>
+            <textarea id="comments" maxlength="2000"></textarea>
+        </div>
+
+        <!-- Red banner, hidden until there is a problem -->
+        <div id="error"></div>
+    </div>
+
+    <!-- Buttons: Won by default; the script renames OK for Lost -->
+    <div class="footer">
+        <button id="cancelBtn">Cancel</button>
+        <button id="okBtn">Close as Won</button>
+    </div>
+
+    <script>
+        // ===== 1. SETUP =====
+        // "won" or "lost": sent by commands.js in navigateTo (data: mode) -> ?data=won in the URL
+        var mode = new URLSearchParams(location.search).get("data");
+        // The drawer where we put the answer for commands.js to read
+        var answerKey = "vn_close_answer";
+
+        // ===== 2. LOST: SHOW THE REASON AND CHANGE THE TEXTS =====
+        // The page is Won by default (in the HTML); only Lost needs changes
+        if (mode === "lost") {
+            // Show the Loss reason list
+            document.getElementById("reasonField").classList.remove("hidden");
+            // Lost title, subtitle and button
+            document.getElementById("title").textContent = "Close as Lost";
+            document.getElementById("subtitle").textContent = "Why did we lose this deal?";
+            document.getElementById("okBtn").textContent = "Close as Lost";
+        }
+
+              // ===== 3. DEFAULT DATE = TODAY =====
+        // Put today in the box (valueAsDate takes a Date directly, in UTC like the plugin)
+        document.getElementById("closeDate").valueAsDate = new Date();
+        // Read it back as text "YYYY-MM-DD" to use as today
+        var today = document.getElementById("closeDate").value;
+        // The rep cannot choose a day after today (same rule as the plugin)
+        document.getElementById("closeDate").max = today;
+        // ===== 4. CHECK =====
+        // Show (or hide) the red banner
+        function showError(message) {
+            var box = document.getElementById("error");
+            box.textContent = message;
+            box.style.display = message ? "block" : "none";
+        }
+
+        // Same rules as the plugin, so the rep sees the problem before sending
+        function validate() {
+            if (mode === "lost" && document.getElementById("lossReason").value === "") { return "Choose the loss reason."; }
+            if (document.getElementById("closeDate").value === "") { return "Choose the actual close date."; }
+            // "YYYY-MM-DD" texts can be compared like dates
+            if (document.getElementById("closeDate").value > today) { return "The close date cannot be in the future."; }
+            if (document.getElementById("comments").value.trim() === "") { return "Write a comment to close the deal."; }
+            return ""; // no problem
+        }
+
+        // ===== 5. OK: PUT THE ANSWER IN THE DRAWER AND CLOSE =====
+        document.getElementById("okBtn").addEventListener("click", function () {
+            // Check the fields
+            var problem = validate();
+            // Show the problem, or hide the banner
+            showError(problem);
+            // A problem: stay open so the rep can fix it
+            if (problem) { return; }// No problem: continue
+
+            // What the rep typed
+            var answer = {
+                comments: document.getElementById("comments").value.trim(),
+                closeDate: document.getElementById("closeDate").value
+            };
+            // Lost only: the reason as a number (the plugin wants an Integer)
+            if (mode === "lost") {
+                // parse the value of the choice to integer ex: "100000000" -> 100000000
+                answer.lossReason = parseInt(document.getElementById("lossReason").value, 10); // 10 : base 10
+            }
+
+            // we savethe answer of the dialog to let the command.js take the answer of the rep in the dialog
+            // we save it as JSON string because sessionStorage only accepts strings
+            sessionStorage.setItem(answerKey, JSON.stringify(answer));
+            // Close the dialog: commands.js continues and reads the drawer
+            window.close();
+        });
+
+        // ===== 6. CANCEL: CLOSE WITHOUT AN ANSWER =====
+        document.getElementById("cancelBtn").addEventListener("click", function () {
+            // The drawer stays empty, so commands.js does nothing
+            window.close();
+        });
+    </script>
+</body>
+
+</html>

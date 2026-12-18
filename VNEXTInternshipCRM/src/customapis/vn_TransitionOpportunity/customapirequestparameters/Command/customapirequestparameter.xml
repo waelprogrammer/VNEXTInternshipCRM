@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="Command">
+  <description default="Advance, Won or Lost">
+    <label description="Advance, Won or Lost" languagecode="1033" />
+  </description>
+  <displayname default="Command">
+    <label description="Command" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>vn_TransitionOpportunity.Command</name>
+  <type>10</type>
+</customapirequestparameter>

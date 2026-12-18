@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ActualCloseDate">
+  <description default="Won / Lost close date">
+    <label description="Won / Lost close date" languagecode="1033" />
+  </description>
+  <displayname default="ActualCloseDate">
+    <label description="ActualCloseDate" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>vn_TransitionOpportunity.ActualCloseDate</name>
+  <type>1</type>
+</customapirequestparameter>
