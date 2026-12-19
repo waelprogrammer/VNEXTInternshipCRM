@@ -8,7 +8,7 @@ VN.Commands = (function () {
 
 
 
-       // ---------- RowVersion: the version the rep saw ----------
+    // ---------- RowVersion: the version the rep saw ----------
     // The server refuses Advance / Won / Lost if the deal changed
     // after the rep opened it, so we keep the version from form load.
 
@@ -67,7 +67,7 @@ VN.Commands = (function () {
 
 
 
-        // ---------- Call the server: vn_TransitionOpportunity ----------
+    // ---------- Call the server: vn_TransitionOpportunity ----------
     // One function for the three buttons: only Command and the extra inputs change
 
     // Build the request for the Custom API
@@ -126,19 +126,19 @@ VN.Commands = (function () {
     }
 
 
-
-
-    // Send one command to the server, then refresh the form
-    function callTransition(formContext, command, extra) {
+    // ---------- Send one request to the server (shared by every button) ----------
+    // label: the text in "please wait" (Advance, Won, Add line...)
+    // makeRequest(id, version): builds the request of ONE Custom API (EXT11 or EXT12)
+    function send(formContext, label, makeRequest) {
         // Unsaved changes: the server would not see them and the refresh would lose them
-        if (formContext.data.entity.getIsDirty()) { // this to check if he type something and not saved yet and he click advance for example(like fill need but not save)
+        if (formContext.data.entity.getIsDirty()) {
             // Ask the rep to save first
             return Xrm.Navigation.openAlertDialog({ text: "Please save the deal first, then try again." });
         }
 
         // The deal id without { }
         var id = formContext.data.entity.getId().replace(/[{}]/g, "");
-        // get the saved version that save when he open the form
+        // The version kept when he opened (or last saved) the form
         var version = sessionStorage.getItem(key(id));
 
         // No version kept (for example the browser storage was cleared)
@@ -147,20 +147,18 @@ VN.Commands = (function () {
             return Xrm.Navigation.openAlertDialog({ text: "Please refresh the form and try again." });
         }
 
-        // Show "please wait" while the server works to let the rep know that we are processing your request and not to click again
-        // indicator is a small spinning circle in the top right corner of the screen
-        // write in it what command is being processed (Advance, Won, Lost) with three ...
-        Xrm.Utility.showProgressIndicator(command + "...");
+        // "please wait" so the rep does not click again
+        Xrm.Utility.showProgressIndicator(label + "...");
 
-        // Build the request and send it to the Custom API
-        return Xrm.WebApi.online.execute(buildRequest(id, command, version, extra || {}))
+        // makeRequest builds the right request (EXT11 or EXT12), then we send it
+        return Xrm.WebApi.online.execute(makeRequest(id, version))
             .then(function (response) {
-                // Read the outputs (Stage, StatusReason, CommandSequence, CorrelationId)
+                // Read the outputs of the API
                 return response.json();
             })
             .then(function () {
-                // Reload the deal so the rep sees the new stage, status and bar (false = don't save first)
-                return formContext.data.refresh(false); // refresh without saving
+                // Reload the deal so the rep sees the change (false = don't save first)
+                return formContext.data.refresh(false);
             })
             .then(function () {
                 // The deal changed on the server: keep its new version for the next click
@@ -172,9 +170,169 @@ VN.Commands = (function () {
             }, function (error) {
                 // Any step failed: hide "please wait"
                 Xrm.Utility.closeProgressIndicator();
-                // Show the server's message (for example "Fill Need before Develop")
+                // Show the server's message
                 return Xrm.Navigation.openErrorDialog({ message: error.message });
             });
+    }
+
+    // EXT11: Advance, Won or Lost (same use as before, now through send)
+    function callTransition(formContext, command, extra) {
+        // command : label in send just to write Advance.. or etc.
+        return send(formContext, command, function (id, version) {
+            // the EXT11 request: Command + version + the extra inputs
+            return buildRequest(id, command, version, extra || {});
+        });
+    }
+
+
+    // ---------- Call the server: vn_EditOpportunityLine (EXT12) ----------
+
+    // Build the request for the EXT12 Custom API
+    // id(deal),add or remove,row version,
+    function buildLineRequest(id, operation, version, extra) {
+        // The request: the deal + the inputs the plugin reads
+        var request = {
+            // Bound API: the deal it runs on (arrives in the plugin as "Target")
+            entity: { entityType: "vn_opportunity", id: id },// the target id
+            // Add or Remove
+            Operation: operation,
+            // The version the rep saw when he opened the form
+            ExpectedRowVersion: version,
+
+            // Tells Xrm.WebApi how to send this request
+            getMetadata: function () {
+                return {
+                    // The deal is passed in "entity"
+                    boundParameter: "entity",
+                    // 0 = Action (changes data)
+                    operationType: 0,
+                    // The Custom API unique name
+                    operationName: "vn_EditOpportunityLine",
+                    // The type of each input
+                    parameterTypes: {
+                        entity: { typeName: "mscrm.vn_opportunity", structuralProperty: 5 },
+                        Operation: { typeName: "Edm.String", structuralProperty: 1 },
+                        ExpectedRowVersion: { typeName: "Edm.String", structuralProperty: 1 },
+                        // Guid = an ID
+                        LineId: { typeName: "Edm.Guid", structuralProperty: 1 },
+                        ProductId: { typeName: "Edm.Guid", structuralProperty: 1 },
+                        // Decimal = a number with a comma (10.5)
+                        Quantity: { typeName: "Edm.Decimal", structuralProperty: 1 },
+                        DiscountPercent: { typeName: "Edm.Decimal", structuralProperty: 1 }
+                    }
+                };
+            }
+        };
+
+        // Copy the inputs the button gives (Add: LineId + ProductId + Quantity + Discount, Remove: LineId)
+        for (var name in extra) {
+            // Skip empty values: the plugin treats a missing input as "not given"
+            if (extra[name] !== null && extra[name] !== undefined) {
+                request[name] = extra[name];
+            }
+        }
+
+        // The finished request, ready to send
+        return request;
+    }
+
+    // EXT12: Add or Remove a line (same send as Advance / Won / Lost)
+    function callEditLine(formContext, operation, extra) {
+        // operation : label in send just to write Add... or Remove...
+        return send(formContext, operation, (id, version) => {
+            // the EXT12 request: Operation + version + the line inputs
+            return buildLineRequest(id, operation, version, extra || {});
+        });
+    }
+
+
+    // Remove Line: remove the line the rep selected in the lines list
+    // the button gives 2 parameters:
+    //   1. PrimaryControl (type 5) = the form of the deal (Wael Computers)
+    //   2. SelectedControlSelectedItemReferences (type 24) = the rows the rep ticked in the Lines list
+    //
+    // what we HAVE on the screen (Lines list):
+    //   [ ] Keyboard   10 x 25    = 250
+    //   [x] Laptop      2 x 780   = 1,404      <- Karim ticked this one
+    //
+    // what we GET in selectedIds (a list of objects, one per ticked row):
+    //   selectedIds = [
+    //       { Id: "{7F3A9C12-...}", Name: "Laptop 14\"", TypeName: "vn_opportunityline" }
+    //   ]
+    //   selectedIds.length = 1          -> how many rows are ticked
+    //   selectedIds[0]                  -> the first (and only) ticked row: the object above
+    //   selectedIds[0].Id               -> "{7F3A9C12-...}" the line ID, with { }
+    function removeLine(primaryControl, selectedIds) {
+        // nothing selected, or more than one line: one Remove = one line 
+        if (!selectedIds || selectedIds.length !== 1) {
+            return Xrm.Navigation.openAlertDialog({ text: "Select one line to remove." });
+        }
+
+        // the ID of the selected line (Wael: the Laptop line)
+        // selectedIds[0]                        -> { Id: "{7F3A9C12-...}", Name: "Laptop 14\"", ... }
+        // selectedIds[0].Id                     -> "{7F3A9C12-...}"
+        // .replace(/[{}]/g, "")                 -> "7F3A9C12-..."   (remove the { }, the server wants it without)
+        var lineId = selectedIds[0].Id.replace(/[{}]/g, "");
+
+        // ask before removing: it changes the Total and cancels the current approval
+        return Xrm.Navigation.openConfirmDialog({
+            title: "Remove this line?",
+            text: "The deal Total will be recalculated and any current approval will be cancelled.",
+            confirmButtonLabel: "Remove"
+        }).then(function (answer) {
+            // the rep pressed Cancel: do nothing
+            if (!answer.confirmed) { return; }
+            // send Remove with the line ID
+            return callEditLine(primaryControl, "Remove", { LineId: { guid: lineId } });
+        });
+    }
+
+
+    // Open the Add Line dialog and read what the rep chose
+    function openLineDialog() {
+        // the dialog puts the rep's answer in this drawer before it closes
+        var answerKey = "vn_line_answer";
+        // empty the drawer first, so an old answer is never reused
+        sessionStorage.removeItem(answerKey);
+
+        // open the dialog as a popup on the same page
+        return Xrm.Navigation.navigateTo(
+            {
+                pageType: "webresource",                      // open a web resource
+                webresourceName: "vn_/html/linedialog.html"   // the Add Line dialog
+            },
+            {
+                target: 2,                                    // popup dialog
+                position: 1,                                  // in the middle of the page
+                width: { value: 520, unit: "px" },
+                height: { value: 420, unit: "px" },
+                title: "Add line"
+            }
+        ).then(function () {
+            // the dialog is closed: read the answer from the drawer
+            var text = sessionStorage.getItem(answerKey);
+            // empty the drawer again
+            sessionStorage.removeItem(answerKey);
+            // text -> object; nothing (Cancel) -> null
+            return text ? JSON.parse(text) : null;
+        });
+    }
+
+    // Add Line: ask for the product, quantity and discount, then add the line
+    function addLine(primaryControl) {
+        // open the dialog
+        return openLineDialog().then(function (answer) {
+            // the rep pressed Cancel: do nothing
+            if (!answer) { return; }
+            // send Add (the server reads the price and computes the money)
+            return callEditLine(primaryControl, "Add", {
+                // a new ID made HERE, so a repeat never creates a second line
+                LineId: { guid: crypto.randomUUID() }, // hard numbers random
+                ProductId: { guid: answer.productId },
+                Quantity: answer.quantity,
+                DiscountPercent: answer.discount
+            });
+        });
     }
 
 
@@ -182,7 +340,7 @@ VN.Commands = (function () {
 
 
 
-        // ---------- Buttons ----------
+    // ---------- Buttons ----------
 
     // Advance: move the deal to the next stage
     function advance(primaryControl) {
@@ -203,7 +361,7 @@ VN.Commands = (function () {
 
 
 
-        // Open the Won / Lost dialog and read what the rep typed
+    // Open the Won / Lost dialog and read what the rep typed
     function openCloseDialog(mode) {
         // The dialog puts the rep's answer in this drawer before it closes
         var answerKey = "vn_close_answer";
@@ -256,7 +414,7 @@ VN.Commands = (function () {
 
 
 
-        // Lost: ask for the reason, comments and the close date, then close the deal as Lost
+    // Lost: ask for the reason, comments and the close date, then close the deal as Lost
     function lost(primaryControl) {
         // Open the dialog with the Lost fields (the reason list is shown)
         return openCloseDialog("lost").then(function (answer) {
@@ -280,41 +438,31 @@ VN.Commands = (function () {
 
     // One place for the text shown by each command until its API exists.
     var pending = {
-        addLine: {
-            title: "Add Line",
-            text: "Add Line adds a product to the deal and the server recalculates the Total. " +
-                  "It needs the vn_AddOpportunityLine server API, which is built in M3."
-        },
-        removeLine: {
-            title: "Remove Line",
-            text: "Remove Line removes a product from the deal and the server recalculates the Total. " +
-                  "It needs the vn_RemoveOpportunityLine server API, which is built in M3."
-        },
         submitApproval: {
             title: "Submit for Approval",
             text: "Submit sends the deal to your manager when the Total or the discount is above the limit. " +
-                  "It needs the vn_SubmitApproval server API (M3) and the approval flow (M5)."
+                "It needs the vn_SubmitApproval server API (M3) and the approval flow (M5)."
         },
         cancelApproval: {
             title: "Cancel Approval",
             text: "Cancel withdraws the pending approval request. " +
-                  "It needs the vn_CancelApproval server API, which is built in M3."
+                "It needs the vn_CancelApproval server API, which is built in M3."
         }
     };
 
     function explain(name) {
         var item = pending[name]; // the pending object get the information 
         return Xrm.Navigation.openAlertDialog(
-            { 
+            {
                 title: item.title + " is not available yet",
                 text: item.text,
-                confirmButtonLabel: "OK" 
+                confirmButtonLabel: "OK"
             },
             { height: 240, width: 460 }
         );
     }
 
-        // What the form and the buttons can call (VN.Commands.xxx)
+    // What the form and the buttons can call (VN.Commands.xxx)
     return {
         // Form OnLoad: keeps the RowVersion
         onLoad: onLoad,
@@ -322,9 +470,12 @@ VN.Commands = (function () {
         advance: advance,
         won: won,
         lost: lost,
+
+        // EXT12: call vn_EditOpportunityLine
+        addLine: addLine,
+        removeLine: removeLine,
+
         // Not built yet: show the "not available" message
-        addLine: function () { return explain("addLine"); },
-        removeLine: function () { return explain("removeLine"); },
         submitApproval: function () { return explain("submitApproval"); },
         cancelApproval: function () { return explain("cancelApproval"); }
     };

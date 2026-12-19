@@ -1,0 +1,19 @@
+<customapi uniquename="vn_EditOpportunityLine">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>vn_opportunity</boundentitylogicalname>
+  <description default="Add or Remove one line on an opportunity (EXT12)">
+    <label description="Add or Remove one line on an opportunity (EXT12)" languagecode="1033" />
+  </description>
+  <displayname default="Edit Opportunity Line">
+    <label description="Edit Opportunity Line" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>vn_EditOpportunityLine</name>
+  <plugintypeid>
+    <plugintypeexportkey>4ba0121c-97fb-f111-a2d0-6045bd0660c6</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

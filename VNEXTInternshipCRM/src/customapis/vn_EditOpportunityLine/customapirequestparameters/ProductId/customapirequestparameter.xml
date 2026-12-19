@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="ProductId">
+  <description default="Add only: the product">
+    <label description="Add only: the product" languagecode="1033" />
+  </description>
+  <displayname default="ProductId">
+    <label description="ProductId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>vn_EditOpportunityLine.ProductId</name>
+  <type>12</type>
+</customapirequestparameter>

@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="LineId">
+  <description default="The line added or removed">
+    <label description="The line added or removed" languagecode="1033" />
+  </description>
+  <displayname default="LineId">
+    <label description="LineId" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>vn_EditOpportunityLine.LineId</name>
+  <type>12</type>
+</customapiresponseproperty>

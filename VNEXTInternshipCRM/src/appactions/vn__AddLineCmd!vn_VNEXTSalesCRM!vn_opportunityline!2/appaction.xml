@@ -18,6 +18,7 @@
   <location>2</location>
   <name>AddLineCmd</name>
   <onclickeventjavascriptfunctionname>VN.Commands.addLine</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5,"value":null}]</onclickeventjavascriptparameters>
   <onclickeventjavascriptwebresourceid>
     <webresourceid>5945e89b-80ea-f111-84e9-6045bd0660c6</webresourceid>
   </onclickeventjavascriptwebresourceid>

@@ -16,10 +16,12 @@
     <RolePrivilege name="prvReadSdkMessageProcessingStepImage" level="Global" />
     <RolePrivilege name="prvReadSharePointData" level="Global" />
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
+    <RolePrivilege name="prvReadvn_ApprovalRequest" level="Global" />
     <RolePrivilege name="prvReadvn_Opportunity" level="Global" />
     <RolePrivilege name="prvReadvn_opportunitysalesprocess" level="Global" />
     <RolePrivilege name="prvReadWorkflow" level="Global" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />
+    <RolePrivilege name="prvWritevn_ApprovalRequest" level="Global" />
     <RolePrivilege name="prvWritevn_opportunitysalesprocess" level="Global" />
   </RolePrivileges>
 </Role>

@@ -428,7 +428,8 @@ namespace VnextCrm.Plugins
 
         // ===== Internal writer ID (environment variable) =====
         // current value first, else the default value; empty or not a GUID -> Guid.Empty
-        private static Guid GetWriterUserId(IOrganizationService user)
+                // internal: EXT12 uses it too (same internal writer)
+        internal static Guid GetWriterUserId(IOrganizationService user) // to internal to let another plugin use this to get the application user
         {
             QueryExpression query = new QueryExpression("environmentvariabledefinition");
             query.ColumnSet = new ColumnSet("defaultvalue");

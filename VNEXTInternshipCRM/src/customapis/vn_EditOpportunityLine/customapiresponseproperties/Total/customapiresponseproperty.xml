@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Total">
+  <description default="New deal total">
+    <label description="New deal total" languagecode="1033" />
+  </description>
+  <displayname default="Total">
+    <label description="Total" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>vn_EditOpportunityLine.Total</name>
+  <type>2</type>
+</customapiresponseproperty>

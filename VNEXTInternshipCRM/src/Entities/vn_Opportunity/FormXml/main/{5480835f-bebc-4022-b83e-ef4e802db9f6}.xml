@@ -214,7 +214,7 @@
                     <row>
                       <cell locklevel="0" id="{7503859b-7fbb-4ea9-b15f-ad69c3bf4c6c}" rowspan="4" colspan="1" auto="false">
                         <labels>
-                          <label description="New SG control 1795546701947" languagecode="1033" />
+                          <label description="Lines" languagecode="1033" />
                         </labels>
                         <control indicationOfSubgrid="true" id="Subgrid_new_1" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
                           <parameters>
@@ -222,8 +222,8 @@
                             <AutoExpand>Fixed</AutoExpand>
                             <EnableQuickFind>false</EnableQuickFind>
                             <EnableViewPicker>false</EnableViewPicker>
-                            <EnableChartPicker>true</EnableChartPicker>
-                            <ChartGridMode>All</ChartGridMode>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
                             <RelationshipName>vn_opportunityline_opportunity_vn_opportunity</RelationshipName>
                             <TargetEntityType>vn_opportunityline</TargetEntityType>
                             <ViewId>{76711E35-BFD6-4987-9B53-D167B75233BF}</ViewId>

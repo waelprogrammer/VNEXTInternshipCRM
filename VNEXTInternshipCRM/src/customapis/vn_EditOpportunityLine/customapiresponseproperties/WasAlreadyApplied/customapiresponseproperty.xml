@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="WasAlreadyApplied">
+  <description default="True only if nothing new was done">
+    <label description="True only if nothing new was done" languagecode="1033" />
+  </description>
+  <displayname default="WasAlreadyApplied">
+    <label description="WasAlreadyApplied" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>vn_EditOpportunityLine.WasAlreadyApplied</name>
+  <type>0</type>
+</customapiresponseproperty>

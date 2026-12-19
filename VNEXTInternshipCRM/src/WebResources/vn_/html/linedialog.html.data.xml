@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{b02c1f93-a1fb-f111-a2d0-6045bd0660c6}</WebResourceId>
+  <Name>vn_/html/linedialog.html</Name>
+  <DisplayName>Add Line Dialog</DisplayName>
+  <Description>Add line dialog for EXT12</Description>
+  <WebResourceType>1</WebResourceType>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/vn_htmllinedialoghtmlB02C1F93-A1FB-F111-A2D0-6045BD0660C6</FileName>
+</WebResource>
