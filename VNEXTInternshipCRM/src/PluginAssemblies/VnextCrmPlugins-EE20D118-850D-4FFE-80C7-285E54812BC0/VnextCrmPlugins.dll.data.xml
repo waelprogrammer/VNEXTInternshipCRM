@@ -5,6 +5,9 @@
   <IntroducedVersion>1.0</IntroducedVersion>
   <FileName>/PluginAssemblies/VnextCrmPlugins-EE20D118-850D-4FFE-80C7-285E54812BC0/VnextCrmPlugins.dll</FileName>
   <PluginTypes>
+    <PluginType AssemblyQualifiedName="VnextCrm.Plugins.EditOpportunityLine, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="4ba0121c-97fb-f111-a2d0-6045bd0660c6" Name="VnextCrm.Plugins.EditOpportunityLine">
+      <FriendlyName>EditOpportunityLine</FriendlyName>
+    </PluginType>
     <PluginType AssemblyQualifiedName="VnextCrm.Plugins.LeadLifecycle, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="b8f0ead4-e7fe-4a8c-beaa-e2e0c8990dda" Name="VnextCrm.Plugins.LeadLifecycle">
       <FriendlyName>94df72f2-66d1-40bb-b8df-a503062b0721</FriendlyName>
     </PluginType>
@@ -13,6 +16,9 @@
     </PluginType>
     <PluginType AssemblyQualifiedName="VnextCrm.Plugins.QualifyLead, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="629c5a11-29a2-4310-a7df-4966ce0bf711" Name="VnextCrm.Plugins.QualifyLead">
       <FriendlyName>d061f930-cfbf-489e-9ce5-f3b62bfa2cc5</FriendlyName>
+    </PluginType>
+    <PluginType AssemblyQualifiedName="VnextCrm.Plugins.SalesGuard, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="9cf9fed6-d9fb-f111-a2d0-6045bd0660c6" Name="VnextCrm.Plugins.SalesGuard">
+      <FriendlyName>SalesGuard</FriendlyName>
     </PluginType>
     <PluginType AssemblyQualifiedName="VnextCrm.Plugins.TransitionOpportunity, VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" PluginTypeId="a48ff538-5ffa-f111-a2d0-6045bd0660c6" Name="VnextCrm.Plugins.TransitionOpportunity">
       <FriendlyName>TransitionOpportunity</FriendlyName>
