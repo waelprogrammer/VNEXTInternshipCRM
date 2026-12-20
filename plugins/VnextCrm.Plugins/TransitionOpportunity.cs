@@ -425,6 +425,9 @@ namespace VnextCrm.Plugins
                 ConcurrencyBehavior = ConcurrencyBehavior.IfRowVersionMatches   // only if the version is still the same
             };
             user.Execute(request);
+
+            // DEMO ONLY: if vn_DemoFault = EXT11, fail here -> the deal save above is undone, the bar is not moved
+            DemoFault.Check(user, "EXT11");
         }
 
         // ===== Internal writer ID (environment variable) =====

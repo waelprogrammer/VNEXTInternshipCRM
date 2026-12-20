@@ -243,6 +243,9 @@ namespace VnextCrm.Plugins
 
             // ----- part 4 (Total, MaxDiscount, approval, outputs) comes here -----
 
+            // DEMO ONLY: if vn_DemoFault = EXT12, fail here -> the sequence bump and the line write above are undone
+            DemoFault.Check(user, "EXT12");
+
 
                         // ===== Recompute the deal from its saved lines =====
             // Wael after Add Laptop: Keyboard 250 + Laptop 1,404 = 1,654, max discount 10

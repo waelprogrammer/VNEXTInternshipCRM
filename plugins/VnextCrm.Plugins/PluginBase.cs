@@ -54,16 +54,34 @@ namespace VnextCrm.Plugins
                 // Now exit - if the derived plugin has incorrectly registered overlapping event registrations, guard against multiple executions.
                 return;
             }
+            catch (InvalidPluginExecutionException ourError)
+            {
+                // our own readable message + a reference number (BRD 8.4: readable errors with CorrelationId)
+                // Wael: "Discount must be between 0 and 30% ... (Ref: 5ab4c84c-...)": the admin finds this call in the logs
+                localPluginContext.Trace($"Refused: {ourError.Message}");
+                throw new InvalidPluginExecutionException(WithReference(ourError.Message, localPluginContext), ourError);
+            }
             catch (FaultException<OrganizationServiceFault> orgServiceFault)
             {
                 localPluginContext.Trace($"Exception: {orgServiceFault.ToString()}");
 
-                throw new InvalidPluginExecutionException($"OrganizationServiceFault: {orgServiceFault.Message}", orgServiceFault);
+                // a write inside our plugin failed (for example another plugin refused it): keep its message, add the reference
+                throw new InvalidPluginExecutionException(WithReference(orgServiceFault.Message, localPluginContext), orgServiceFault);
             }
             finally
             {
                 localPluginContext.Trace($"Exiting {PluginClassName}.Execute()");
             }
+        }
+
+        // add "(Ref: <CorrelationId>)" once (a message coming from an inner plugin already has it: same chain, same ID)
+        private static string WithReference(string message, ILocalPluginContext localPluginContext)
+        {
+            if (message != null && message.Contains("(Ref: "))
+            {
+                return message;
+            }
+            return message + " (Ref: " + localPluginContext.PluginExecutionContext.CorrelationId + ")";
         }
 
         /// <summary>

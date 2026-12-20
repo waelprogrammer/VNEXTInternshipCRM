@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="vn_DemoFault">
+  <description default="DEMO ONLY. Empty = normal. EXT10, EXT11 or EXT12 = that API fails on purpose after its first write to show that nothing is saved.">
+    <label description="DEMO ONLY. Empty = normal. EXT10, EXT11 or EXT12 = that API fails on purpose after its first write to show that nothing is saved." languagecode="1033" />
+  </description>
+  <displayname default="Demo Fault">
+    <label description="Demo Fault" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

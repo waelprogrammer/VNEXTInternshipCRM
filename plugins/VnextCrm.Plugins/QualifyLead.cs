@@ -243,6 +243,9 @@ namespace VnextCrm.Plugins
             // Then create the Opportunity
             Guid opportunityId = user.Create(opportunity);
 
+            // DEMO ONLY: if vn_DemoFault = EXT10, fail here -> the account, contact and deal above are undone
+            DemoFault.Check(user, "EXT10");
+
 
             // Close the lead as Qualified + links (BR06)
 
