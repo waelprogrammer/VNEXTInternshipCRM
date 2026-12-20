@@ -6,6 +6,7 @@
   <RolePrivileges>
     <RolePrivilege name="prvAppendTovn_Opportunity" level="Global" />
     <RolePrivilege name="prvAppendTovn_opportunitysalesprocess" level="Global" />
+    <RolePrivilege name="prvAppendToWorkflow" level="Global" />
     <RolePrivilege name="prvAppendvn_opportunitysalesprocess" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
     <RolePrivilege name="prvCreatevn_opportunitysalesprocess" level="Global" />
