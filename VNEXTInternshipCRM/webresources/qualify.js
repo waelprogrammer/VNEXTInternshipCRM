@@ -27,6 +27,39 @@
 //      }
 // .input.entityId        ➜ "{8F3A...}"
 
+// ===== EXT10 version: the lead as Karim SAW it =====
+// Wael: 10:00 Karim opens the lead -> we keep its version here (2825743)
+//       10:02 he clicks Qualify -> the dialog sends this OLD version, so the server can see if Rami changed it at 10:01
+// same idea as captureRowVersion in commands.js (EXT11 / EXT12)
+
+// the drawer name for this lead: vn_lead_version_<id in small letters, without { }>
+function leadVersionKey(id) {
+    return "vn_lead_version_" + id.replace(/[{}]/g, "").toLowerCase();
+}
+
+// read the lead's version from Dataverse and keep it in the drawer
+function captureLeadVersion(formContext) {
+    var id = formContext.data.entity.getId();
+    // a new lead not saved yet has no version
+    if (!id) { return; }
+    return Xrm.WebApi.retrieveRecord("vn_lead", id.replace(/[{}]/g, ""), "?$select=vn_leadid")
+        .then(function (lead) {
+            // the ETag looks like W/"2825743": keep only the number
+            var version = lead["@odata.etag"].replace("W/", "").replace(/"/g, "");
+            sessionStorage.setItem(leadVersionKey(id), version);
+        });
+}
+
+// Lead form OnLoad (pass execution context): keep the version when the form opens and after each save of Karim
+function onLeadLoad(executionContext) {
+    var formContext = executionContext.getFormContext();
+    captureLeadVersion(formContext);
+    // Karim saves the lead himself -> the version changes -> keep the new one (else his own save would look like Rami's)
+    formContext.data.entity.addOnPostSave(function () {
+        captureLeadVersion(formContext);
+    });
+}
+
 function openQualifyDialog() {
     // get the id of the lead that is currently open
     var leadId = Xrm.Utility.getPageContext().input.entityId;

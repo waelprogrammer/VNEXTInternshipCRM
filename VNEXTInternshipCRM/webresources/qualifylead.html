@@ -447,7 +447,9 @@
                 entity: { entityType: "vn_lead", id: leadId },// Bound : Entity to tell me wich table and wich record -> catch it with Target in C#
                 OpportunityName: document.getElementById("oppName").value.trim(),// -> InputParameters["OpportunityName"]
                 // we add time 0 to not let the browser take a time and change the day
-                ExpectedCloseDate: new Date(document.getElementById("closeDate").value + "T00:00:00Z") // -> InputParameters["ExpectedCloseDate"]
+                ExpectedCloseDate: new Date(document.getElementById("closeDate").value + "T00:00:00Z"), // -> InputParameters["ExpectedCloseDate"]
+                // the version of the lead when Karim opened it (kept by onLeadLoad in qualify.js) -> InputParameters["ExpectedRowVersion"]
+                ExpectedRowVersion: sessionStorage.getItem("vn_lead_version_" + leadId.toLowerCase()) || ""
             };
             // Javscript doen't have types so we need to send the type of each value to the webapi -> C#
             var types = {
@@ -461,6 +463,10 @@
                 },
                 ExpectedCloseDate: {
                     typeName: "Edm.DateTimeOffset", // (Date webapi type)
+                    structuralProperty: 1
+                },
+                ExpectedRowVersion: {
+                    typeName: "Edm.String", // the version is text, like in EXT11 / EXT12
                     structuralProperty: 1
                 }
             };

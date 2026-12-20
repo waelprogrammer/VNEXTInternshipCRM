@@ -1,4 +1,5 @@
 using Microsoft.Xrm.Sdk;
+using Microsoft.Xrm.Sdk.Messages;   // UpdateRequest (save the lead only if nobody changed it)
 using Microsoft.Xrm.Sdk.Query;
 using System;
 
@@ -37,6 +38,29 @@ namespace VnextCrm.Plugins
                 context.OutputParameters["WasAlreadyQualified"] = true;
                 context.OutputParameters["CorrelationId"] = context.CorrelationId.ToString();
                 return;
+            }
+
+            // ===== Stale check: did someone change the lead after Karim opened it? (first conversion only) =====
+            // Wael: 10:00 Karim opens the lead (Need: 10 Keyboard)
+            //       10:01 Rami changes it (Need: 20 Laptop)
+            //       10:02 Karim clicks Qualify on his OLD screen -> refuse: he must see the new data first
+            // it comes AFTER the "already qualified" answer above: a retry carries an old version and that is fine
+            string expectedRowVersion = null;
+            if (context.InputParameters.Contains("ExpectedRowVersion"))
+            {
+                expectedRowVersion = (string)context.InputParameters["ExpectedRowVersion"];
+            }
+            if (string.IsNullOrWhiteSpace(expectedRowVersion))
+            {
+                throw new InvalidPluginExecutionException("Reload the lead and try again.");
+            }
+
+            // the Web API sends it as W/"2825743": keep only the number
+            expectedRowVersion = expectedRowVersion.Replace("W/", "").Trim('"');
+
+            if (lead.RowVersion != expectedRowVersion)
+            {
+                throw new InvalidPluginExecutionException("This lead was changed by someone else. Reload it and try again.");
             }
 
             // only Contacted can be qualified
@@ -229,7 +253,18 @@ namespace VnextCrm.Plugins
             leadUpdate["vn_contact"] = new EntityReference("contact", contactId); // link to the contact
             leadUpdate["vn_opportunity"] = new EntityReference("vn_opportunity", opportunityId); // link to the new deal
             leadUpdate["vn_qualifiedon"] = now; // when it was qualified (UTC)
-            user.Update(leadUpdate); // save only these fields, with the user rights
+
+            // save only if the lead is STILL the version we read at the start
+            // Wael: Karim and Rami click Qualify at the same second: both pass the check above,
+            //       but only the first save works; the second fails and its whole transaction is undone
+            //       (no second account, contact or deal)
+            leadUpdate.RowVersion = lead.RowVersion;
+            UpdateRequest closeLead = new UpdateRequest
+            {
+                Target = leadUpdate,
+                ConcurrencyBehavior = ConcurrencyBehavior.IfRowVersionMatches
+            };
+            user.Execute(closeLead); // save only these fields, with the user rights
 
             // Answer to the button to let him do something with these information
             context.OutputParameters["AccountId"] = accountId; // return the account Id

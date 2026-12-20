@@ -335,6 +335,16 @@
           </row>
         </rows>
       </footer>
+      <formLibraries>
+        <Library name="vn_/js/qualify.js" libraryUniqueId="{07cdd89a-5fbb-435f-8c9d-9000c8e8cb64}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="onLeadLoad" libraryName="vn_/js/qualify.js" handlerUniqueId="{1c8499a6-affa-4e99-aafb-34df4d0a94a8}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>
