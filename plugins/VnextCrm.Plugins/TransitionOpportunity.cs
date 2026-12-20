@@ -177,7 +177,7 @@ namespace VnextCrm.Plugins
 
                 // readiness (BR12): each stage needs everything of the stages before it + its own
                 CheckReadyForDevelop(user, deal);
-                if (nextStage >= Propose) { CheckReadyForPropose(user, deal); }
+                if (nextStage >= Propose) { CheckReadyForPropose(user, deal, "To enter Propose"); }
                 if (nextStage == Close) { CheckReadyForClose(deal); }
 
                 // the server moves the deal, the user never writes these fields
@@ -204,7 +204,7 @@ namespace VnextCrm.Plugins
                 }
 
                 // a won deal must still have a real priced offer (positive Total + positive line)
-                CheckReadyForPropose(user, deal);
+                CheckReadyForPropose(user, deal, "To win the deal");
 
                 string comments = GetCloseComments(context);
                 DateTime closeDate = GetCloseDate(context, deal, now);
@@ -295,13 +295,14 @@ namespace VnextCrm.Plugins
             }
         }
         // Propose: there is a real priced offer to send
-        private static void CheckReadyForPropose(IOrganizationService user, Entity deal)
+        // goal = the start of the message: "To enter Propose" (Advance) or "To win the deal" (Won)
+        private static void CheckReadyForPropose(IOrganizationService user, Entity deal, string goal)
         {
             // Total is money, so we read it as Money and check its Value
             Money total = deal.GetAttributeValue<Money>("vn_total");
             if (total == null || total.Value <= 0) // have .value because Money is a class
             {
-                throw new InvalidPluginExecutionException("To enter Propose, the deal Total must be greater than zero.");
+                throw new InvalidPluginExecutionException(goal + ", the deal Total must be greater than zero.");
             }
 
             // look for ONE active line of this deal with a positive net amount
@@ -315,13 +316,13 @@ namespace VnextCrm.Plugins
 
             if (user.RetrieveMultiple(query).Entities.Count == 0)
             {
-                throw new InvalidPluginExecutionException("To enter Propose, add at least one product line with a positive amount.");
+                throw new InvalidPluginExecutionException(goal + ", add at least one product line with a positive amount.");
             }
 
             // the text of the offer
             if (string.IsNullOrWhiteSpace(deal.GetAttributeValue<string>("vn_proposalsummary")))
             {
-                throw new InvalidPluginExecutionException("To enter Propose, fill the Proposal Summary.");
+                throw new InvalidPluginExecutionException(goal + ", fill the Proposal Summary.");
             }
         }
         // Close: we know when the customer will decide
