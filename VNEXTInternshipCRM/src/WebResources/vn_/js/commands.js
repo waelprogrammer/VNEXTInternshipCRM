@@ -167,11 +167,13 @@ VN.Commands = (function () {
             .then(function () {
                 // Done: hide "please wait"
                 Xrm.Utility.closeProgressIndicator();
+                // true = it worked (addLine uses it to forget the kept LineId)
+                return true;
             }, function (error) {
                 // Any step failed: hide "please wait"
                 Xrm.Utility.closeProgressIndicator();
-                // Show the server's message
-                return Xrm.Navigation.openErrorDialog({ message: error.message });
+                // Show the server's message, then answer false = it did not work
+                return Xrm.Navigation.openErrorDialog({ message: error.message }).then(function () { return false; });
             });
     }
 
@@ -318,19 +320,54 @@ VN.Commands = (function () {
         });
     }
 
+    // The Add that has no "OK" answer yet: its LineId is kept here until the server says OK
+    // Wael: click 1 -> LineId A, the answer is lost; click 2 (same Keyboard, 10, 0%) -> A again, not B
+    //       the server finds A and answers "already done" (Total 250), so no second line
+    var pendingKey = "vn_pending_line";
+
     // Add Line: ask for the product, quantity and discount, then add the line
     function addLine(primaryControl) {
         // open the dialog
         return openLineDialog().then(function (answer) {
             // the rep pressed Cancel: do nothing
             if (!answer) { return; }
+
+            // the deal ID without { }, in small letters (the form gives it in CAPITALS)
+            var dealId = primaryControl.data.entity.getId().replace(/[{}]/g, "").toLowerCase();
+
+            // the kept Add (if any) from the drawer
+            var text = sessionStorage.getItem(pendingKey);
+            var pending = text ? JSON.parse(text) : null;
+
+            // same deal, product, quantity and discount as the kept Add? then it is the same Add again
+            // (Wael: if he now picks the Mouse instead, it is a NEW Add and gets a new ID)
+            var sameAdd = pending !== null
+                && pending.dealId === dealId
+                && pending.productId === answer.productId
+                && pending.quantity === answer.quantity
+                && pending.discount === answer.discount;
+
+            // reuse the kept ID, or make a new one HERE
+            var lineId = sameAdd ? pending.lineId : crypto.randomUUID();
+
+            // keep this Add until the server says OK
+            sessionStorage.setItem(pendingKey, JSON.stringify({
+                dealId: dealId,
+                lineId: lineId,
+                productId: answer.productId,
+                quantity: answer.quantity,
+                discount: answer.discount
+            }));
+
             // send Add (the server reads the price and computes the money)
             return callEditLine(primaryControl, "Add", {
-                // a new ID made HERE, so a repeat never creates a second line
-                LineId: { guid: crypto.randomUUID() }, // hard numbers random
+                LineId: { guid: lineId },
                 ProductId: { guid: answer.productId },
                 Quantity: answer.quantity,
                 DiscountPercent: answer.discount
+            }).then(function (ok) {
+                // the server said OK (new line or "already done"): forget it, the next Add gets a new ID
+                if (ok) { sessionStorage.removeItem(pendingKey); }
             });
         });
     }

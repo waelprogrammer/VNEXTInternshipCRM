@@ -42,8 +42,9 @@ namespace VnextCrm.Plugins
                         // only what the checks need:
             // statecode = open or closed, vn_currentapproval = approval to cancel,
             // vn_commandsequence = +1 on every command (RowVersion comes by itself)
+            // vn_total = the answer of a repeated command (safe retry below)
             Entity deal = user.Retrieve("vn_opportunity", dealRef.Id, new ColumnSet(
-                "statecode", "vn_currentapproval", "vn_commandsequence"));
+                "statecode", "vn_currentapproval", "vn_commandsequence", "vn_total"));
 
 
             // ===== Checks for every operation =====
@@ -51,6 +52,45 @@ namespace VnextCrm.Plugins
             if (operation != "Add" && operation != "Remove")
             {
                 throw new InvalidPluginExecutionException("Operation must be Add or Remove.");
+            }
+
+            // ===== Safe retry: was this exact command already done? =====
+            // Wael: Karim clicked Add (10 Keyboard), the server saved line A, but the answer was lost;
+            //       he clicks again and the JS sends the SAME LineId A -> answer "already done", change nothing
+            // this must come BEFORE the RowVersion check: a retry still carries the old version
+            QueryExpression findLine = new QueryExpression("vn_opportunityline")
+            {
+                ColumnSet = new ColumnSet("vn_opportunity")
+            };
+            findLine.Criteria.AddCondition("vn_opportunitylineid", ConditionOperator.Equal, lineId);
+            Entity existing = user.RetrieveMultiple(findLine).Entities.FirstOrDefault();
+
+            bool alreadyDone = false;
+            if (operation == "Add" && existing != null)
+            {
+                // the ID belongs to a line of ANOTHER deal (Nour Shop): never accept it
+                if (existing.GetAttributeValue<EntityReference>("vn_opportunity").Id != deal.Id)
+                {
+                    throw new InvalidPluginExecutionException("This line ID is already used on another deal.");
+                }
+                // same deal: the Add was already done
+                alreadyDone = true;
+            }
+            if (operation == "Remove" && existing == null)
+            {
+                // the line is already gone: the Remove was already done (not a second money event)
+                alreadyDone = true;
+            }
+
+            if (alreadyDone)
+            {
+                // answer like a normal success, with the Total of now, and write nothing
+                Money currentTotal = deal.GetAttributeValue<Money>("vn_total");
+                context.OutputParameters["LineId"] = lineId;
+                context.OutputParameters["Total"] = currentTotal == null ? 0m : currentTotal.Value;
+                context.OutputParameters["WasAlreadyApplied"] = true;
+                context.OutputParameters["CorrelationId"] = context.CorrelationId.ToString();
+                return;
             }
 
             // a Won / Lost deal is history: its lines cannot change
