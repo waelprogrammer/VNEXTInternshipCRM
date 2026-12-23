@@ -87,7 +87,7 @@
                         <labels>
                           <label description="Proposal Summary" languagecode="1033" />
                         </labels>
-                        <control id="vn_proposalsummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="vn_proposalsummary" disabled="true" />
+                        <control id="vn_proposalsummary" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="vn_proposalsummary" disabled="false" />
                       </cell>
                     </row>
                     <row>
@@ -166,7 +166,7 @@
                         <labels>
                           <label description="Last Progress On" languagecode="1033" />
                         </labels>
-                        <control id="vn_lastprogresson" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_lastprogresson" disabled="true" />
+                        <control id="vn_lastprogresson" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="vn_lastprogresson" disabled="true" uniqueid="{7c972797-3ed1-4d3f-a144-ab7f10bb05d3}" />
                       </cell>
                     </row>
                   </rows>
@@ -452,6 +452,45 @@
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{7c972797-3ed1-4d3f-a144-ab7f10bb05d3}">
+          <customControl id="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}">
+            <parameters>
+              <datafieldname>vn_lastprogresson</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="vn_VN.DealHealthPanel">
+            <parameters>
+              <lastProgressOn type="DateAndTime.DateAndTime">vn_lastprogresson</lastProgressOn>
+              <expectedCloseDate type="DateAndTime.DateOnly">vn_expectedclosedate</expectedCloseDate>
+              <nextFollowupDate type="DateAndTime.DateOnly">vn_nextfollowupdate</nextFollowupDate>
+              <stage type="OptionSet">vn_stage</stage>
+              <stateCode type="OptionSet">statuscode</stateCode>
+              <nextStep type="SingleLine.Text">vn_nextstep</nextStep>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="vn_VN.DealHealthPanel">
+            <parameters>
+              <lastProgressOn type="DateAndTime.DateAndTime">vn_lastprogresson</lastProgressOn>
+              <expectedCloseDate type="DateAndTime.DateOnly">vn_expectedclosedate</expectedCloseDate>
+              <nextFollowupDate type="DateAndTime.DateOnly">vn_nextfollowupdate</nextFollowupDate>
+              <stage type="OptionSet">vn_stage</stage>
+              <stateCode type="OptionSet">statuscode</stateCode>
+              <nextStep type="SingleLine.Text">vn_nextstep</nextStep>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="vn_VN.DealHealthPanel">
+            <parameters>
+              <lastProgressOn type="DateAndTime.DateAndTime">vn_lastprogresson</lastProgressOn>
+              <expectedCloseDate type="DateAndTime.DateOnly">vn_expectedclosedate</expectedCloseDate>
+              <nextFollowupDate type="DateAndTime.DateOnly">vn_nextfollowupdate</nextFollowupDate>
+              <stage type="OptionSet">vn_stage</stage>
+              <stateCode type="OptionSet">statuscode</stateCode>
+              <nextStep type="SingleLine.Text">vn_nextstep</nextStep>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

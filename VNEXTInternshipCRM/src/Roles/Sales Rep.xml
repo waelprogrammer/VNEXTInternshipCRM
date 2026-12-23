@@ -126,6 +126,7 @@
     <RolePrivilege name="prvWritevn_Lead" level="Basic" />
     <RolePrivilege name="prvWritevn_Opportunity" level="Basic" />
     <RolePrivilege name="prvWritevn_OpportunityLine" level="Basic" />
+    <RolePrivilege name="prvWritevn_opportunitysalesprocess" level="Global" />
     <RolePrivilege name="prvWriteWorkflow" level="Basic" />
     <RolePrivilege name="prvWriteWorkflowSession" level="Basic" />
   </RolePrivileges>

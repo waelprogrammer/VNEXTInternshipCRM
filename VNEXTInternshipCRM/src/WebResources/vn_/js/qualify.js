@@ -91,5 +91,14 @@ function openQualifyDialog() {
             height: { value: 680, unit: "px" },
             title: "Qualify lead"
         }
-    );
+    ).then(function () {
+        // the popup is closed: did Qualify work? (it left the deal id)
+        var dealId = sessionStorage.getItem("vn_qualified_deal");
+        // Cancel: no deal id -> stay on the lead
+        if (!dealId) { return; }
+        // use it once
+        sessionStorage.removeItem("vn_qualified_deal");
+        // open the new deal (Wael Company 3) in the SAME window
+        Xrm.Navigation.openForm({ entityName: "vn_opportunity", entityId: dealId });
+    });
 }

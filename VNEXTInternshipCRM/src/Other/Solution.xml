@@ -109,6 +109,7 @@
       <RootComponent type="61" schemaName="vn_/js/contact.js" behavior="0" />
       <RootComponent type="61" schemaName="vn_/js/qualify.js" behavior="0" />
       <RootComponent type="62" schemaName="vn_VNEXTSalesCRM" behavior="0" />
+      <RootComponent type="66" schemaName="vn_VN.DealHealthPanel" behavior="0" />
       <RootComponent type="80" schemaName="vn_VNEXTSalesCRM" behavior="0" />
       <RootComponent type="91" id="{ee20d118-850d-4ffe-80c7-285e54812bc0}" schemaName="VnextCrm.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f9fd2629e4f0b77d" behavior="0" />
       <RootComponent type="92" id="{003df7dc-d9fb-f111-a2d0-6045bd0660c6}" behavior="0" />
