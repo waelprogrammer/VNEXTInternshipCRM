@@ -243,6 +243,17 @@ namespace VnextCrm.Plugins
             // Then create the Opportunity
             Guid opportunityId = user.Create(opportunity);
 
+            // the sales bar (BPF) of the new deal, at Qualify, created NOW (same transaction)
+            // without it the bar shows only after the first Advance (Wael Bookshop had no bar after Qualify)
+            // made by the internal writer: the rep has no Create right on the bar table (only the server moves it)
+            Guid writerUserId = TransitionOpportunity.GetWriterUserId(user);
+            if (writerUserId == Guid.Empty)
+            {
+                throw new InvalidPluginExecutionException("The internal writer is not configured. Contact the administrator.");
+            }
+            IOrganizationService writer = localPluginContext.OrgSvcFactory.CreateOrganizationService(writerUserId);
+            TransitionOpportunity.SyncBpf(writer, opportunityId, 100000000, 1); // 100000000 = Qualify, 1 = Active
+
             // DEMO ONLY: if vn_DemoFault = EXT10, fail here -> the account, contact and deal above are undone
             DemoFault.Check(user, "EXT10");
 

@@ -528,7 +528,8 @@ namespace VnextCrm.Plugins
 
         // ===== BPF sync =====
         // the bar on top of the form must show the same stage as vn_stage (no divergence)
-        private static void SyncBpf(IOrganizationService writer, Guid dealId, int stage, int bpfStatus)
+        // internal: EXT10 (QualifyLead) uses it too, to create the bar at Qualify when the deal is born
+        internal static void SyncBpf(IOrganizationService writer, Guid dealId, int stage, int bpfStatus)
         {
             // the stage the bar must show (the ID of that stage in the BPF)
             Guid activeStage;
