@@ -10,6 +10,8 @@ import { StatusView } from "./components/StatusView";
 import type { Status } from "./components/StatusView";
 // who is signed in + how to turn an error into "denied" or "error"
 import { getSignedInUser, statusOf, type SignedInUser } from "./session";
+// the Today screen (4 lists of the signed-in rep)
+import { TodayScreen } from "./today/TodayScreen";
 // the styles of the app
 import "./App.css";
 
@@ -70,8 +72,9 @@ function App() {
 
             {/* 3. the open tab: for now a "Loading" box; parts 4 and 5 put the real screens here */}
             <main className="screen" role="tabpanel">
-                {/* show this ONLY when the Today tab is open */}
-                {tab === "today" && <StatusView status="loading" />}
+                {/* Today: only once we KNOW who is signed in (the lists are filtered by his id) */}
+                {/* user not confirmed yet -> the same state box as the header (Loading / Denied / Error) */}
+                {tab === "today" && (user ? <TodayScreen user={user} /> : <StatusView status={userStatus} />)}
                 {/* show this ONLY when the Qualify tab is open */}
                 {tab === "qualify" && <StatusView status="loading" />}
             </main>
