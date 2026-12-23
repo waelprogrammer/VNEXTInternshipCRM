@@ -3,6 +3,7 @@ using Microsoft.Xrm.Sdk.Query;
 using Microsoft.Xrm.Sdk.Messages;
 using System.Linq;
 using System;
+using System.Globalization;
 
 namespace VnextCrm.Plugins
 {
@@ -224,6 +225,14 @@ namespace VnextCrm.Plugins
                 SaveDeal(user, update, expectedRowVersion);
                 SyncBpf(writer, deal.Id, stage, BpfFinished);       // close the bar: Finished
 
+                // a note on the deal timeline, so everyone sees the result and the comment in the history
+                // Wael Company 3: "Deal won: 3,585.00" / "Won on 23 Dec 2026 ... Comment: Wael confirmed the order"
+                AddCloseNote(user, deal.Id,
+                    "Deal won: " + total.Value.ToString("N2", CultureInfo.InvariantCulture),
+                    "Won on " + closeDate.ToString("d MMM yyyy", CultureInfo.InvariantCulture) + " at the Close stage.\n" +
+                    "Closed amount: " + total.Value.ToString("N2", CultureInfo.InvariantCulture) + "\n" +
+                    "Comment: " + comments);
+
                 SetOutput(context, stage, Won, sequence + 1);
                 return;
             }
@@ -258,8 +267,69 @@ namespace VnextCrm.Plugins
                 SaveDeal(user, update, expectedRowVersion);
                 SyncBpf(writer, deal.Id, stage, BpfAborted);        // close the bar: Aborted
 
+                // a note on the deal timeline: the reason and the comment stay visible in the history
+                // Wael Restaurant: "Deal lost: Price" / "Lost on 23 Dec 2026 at the Qualify stage ... Comment: found a cheaper laptop"
+                Money proposed = deal.GetAttributeValue<Money>("vn_total");
+                AddCloseNote(user, deal.Id,
+                    "Deal lost: " + LossReasonName(lossReason),
+                    "Lost on " + closeDate.ToString("d MMM yyyy", CultureInfo.InvariantCulture) + " at the " + StageName(stage) + " stage.\n" +
+                    "Proposed total: " + (proposed == null ? "0.00" : proposed.Value.ToString("N2", CultureInfo.InvariantCulture)) + "\n" +
+                    "Reason: " + LossReasonName(lossReason) + "\n" +
+                    "Comment: " + comments);
+
                 SetOutput(context, stage, Lost, sequence + 1);
                 return;
+            }
+        }
+
+        // ===== Close entry on the timeline =====
+
+        // one COMPLETED task linked to the deal: the deal timeline shows it with the rep's name
+        // (the deal table has no Notes, and turning Notes on is permanent, so we use a task)
+        // completed = ActivityGuard (PL03) refuses any edit, reopen or delete later: the history stays true
+        // made as the rep (user), inside the same transaction: if the close fails, the task is undone too
+        private static void AddCloseNote(IOrganizationService user, Guid dealId, string title, string text)
+        {
+            DateTime now = DateTime.UtcNow;
+            Entity task = new Entity("task");
+            task["regardingobjectid"] = new EntityReference("vn_opportunity", dealId);   // which deal
+            task["subject"] = title;                                                   // the bold title on the timeline
+            task["description"] = text;                                                // the lines under the title
+            task["scheduledend"] = now;                                                // due = the moment of the close
+            task["actualend"] = now;
+            Guid taskId = user.Create(task);
+
+            // mark it Completed (statecode 1 = Completed, statuscode 5 = Completed)
+            Entity done = new Entity("task", taskId);
+            done["statecode"] = new OptionSetValue(1);
+            done["statuscode"] = new OptionSetValue(5);
+            user.Update(done);
+        }
+
+        // stage number -> the word the rep sees on the bar
+        private static string StageName(int stage)
+        {
+            switch (stage)
+            {
+                case 100000000: return "Qualify";
+                case 100000001: return "Develop";
+                case 100000002: return "Propose";
+                case 100000003: return "Close";
+                default: return "current";
+            }
+        }
+
+        // loss reason number -> its label (same 6 values as the Loss Reason choice)
+        private static string LossReasonName(int reason)
+        {
+            switch (reason)
+            {
+                case 100000000: return "Price";
+                case 100000001: return "Timing";
+                case 100000002: return "Competitor";
+                case 100000003: return "No Budget";
+                case 100000004: return "No Decision";
+                default: return "Other";
             }
         }
 
