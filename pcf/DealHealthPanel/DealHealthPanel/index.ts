@@ -217,9 +217,19 @@ export class DealHealthPanel implements ComponentFramework.StandardControl<IInpu
         const symbols = { "Healthy": "✓", "At Risk": "⚠", "Closed": "■", "Data unavailable": "?" };
 
         // status class create : // / /g, "-" : any space replace with - to not get two class because space between two word give two class (at risk -> at-risk)
-        const statusClass = "vn-status vn-" + health.status.toLowerCase().replace(/ /g, "-");
+        const statusName = health.status.toLowerCase().replace(/ /g, "-");
+        const statusClass = "vn-status vn-" + statusName;
 
-        this.add(this.panel, "div", statusClass, symbols[health.status] + " " + health.status);
+        // the whole card gets a colored left border by status: "At Risk" -> "vn-health vn-card-at-risk"
+        this.panel.className = "vn-health vn-card-" + statusName;
+
+        // the top line of the card: title + status on the left, "Checked at" on the right
+        // <div class="vn-header"> <div class="vn-title">Deal health</div> <div class="vn-status ...">⚠ At Risk</div> <div class="vn-time">Checked at 15:44</div> </div>
+        const header = this.add(this.panel, "div", "vn-header");
+        this.add(header, "div", "vn-title", "Deal health");
+        this.add(header, "div", statusClass, symbols[health.status] + " " + health.status);
+        // when we checked (the timer redraws every minute)
+        this.add(header, "div", "vn-time", "Checked at " + new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }));
         // example of what we get : <div class="vn-status vn-at-risk">⚠ At Risk</div>
 
         // 2. every reason (At Risk: why; Data unavailable: what is missing)
@@ -252,9 +262,6 @@ export class DealHealthPanel implements ComponentFramework.StandardControl<IInpu
         this.fact(table, "Next follow-up", fields.nextFollowupDate.raw ? DealHealthPanel.show(fields.nextFollowupDate.raw) : "—");
         this.fact(table, "Stage", fields.stage.formatted || "—");
         this.fact(table, "Next step", fields.nextStep.raw || "—");
-
-        // 4. when we checked (the timer redraws every minute)
-        this.add(this.panel, "div", "vn-time", "Checked at " + new Date().toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }));
     }
 
     // make one HTML element with a class and a text, and put it inside parent
@@ -268,8 +275,11 @@ export class DealHealthPanel implements ComponentFramework.StandardControl<IInpu
 
     // one line of the facts: "Expected close   31 Jan 2027"
     private fact(table: HTMLElement, label: string, value: string): void {
-        this.add(table, "dt", "", label);
-        this.add(table, "dd", "", value);
+        // one small box per fact, so the boxes can sit side by side on a wide form
+        // <div class="vn-fact"> <dt>Expected close</dt> <dd>Jan 31, 2027</dd> </div>
+        const box = this.add(table, "div", "vn-fact");
+        this.add(box, "dt", "", label);
+        this.add(box, "dd", "", value);
     }
 
     // a date with its time, for Last progress: "20 Dec 2026, 18:29"

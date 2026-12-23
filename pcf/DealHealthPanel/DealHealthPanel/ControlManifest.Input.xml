@@ -12,7 +12,7 @@
        display-name-key               -> the name you see in the form designer when you choose the control
        description-key                -> the small text under that name in the designer
        control-type="standard"        -> a normal control that draws its own HTML -->
-  <control namespace="VN" constructor="DealHealthPanel" version="0.0.2"
+  <control namespace="VN" constructor="DealHealthPanel" version="0.0.4"
            display-name-key="Deal Health Panel"
            description-key="Shows if an open deal is Healthy or At Risk, and why (BR30)"
            control-type="standard">

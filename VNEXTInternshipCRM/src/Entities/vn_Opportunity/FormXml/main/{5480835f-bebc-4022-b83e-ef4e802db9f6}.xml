@@ -14,6 +14,21 @@
           <columns>
             <column width="100%">
               <sections>
+                <section name="sec_health" id="{cf20ff4c-3d58-4d79-95e3-2b82073fac07}" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Deal health" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{720c6346-f391-4788-9001-e2aa8b20f547}" locklevel="0" colspan="1" rowspan="1" showlabel="false">
+                        <labels>
+                          <label description="Last Progress On" languagecode="1033" />
+                        </labels>
+                        <control id="vn_lastprogresson" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="vn_lastprogresson" disabled="false" uniqueid="{7c972797-3ed1-4d3f-a144-ab7f10bb05d3}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
                 <section name="sec_deal" id="{a5df969d-cf65-4a84-9ad7-cd34d6d75665}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
                   <labels>
                     <label description="Deal" languagecode="1033" />
@@ -162,11 +177,11 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{720c6346-f391-4788-9001-e2aa8b20f547}" locklevel="0" colspan="1" rowspan="1">
+                      <cell id="{0cb48930-f5e3-4056-9b7d-2338b199c1c9}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Last Progress On" languagecode="1033" />
                         </labels>
-                        <control id="vn_lastprogresson" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="vn_lastprogresson" disabled="true" uniqueid="{7c972797-3ed1-4d3f-a144-ab7f10bb05d3}" />
+                        <control id="vn_lastprogresson1" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="vn_lastprogresson" disabled="true" />
                       </cell>
                     </row>
                   </rows>

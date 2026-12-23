@@ -1,63 +1,95 @@
 /* PCF01 Deal Health panel: the look (BRD 8.5: responsive, not color-only, readable) */
+/* a card that uses the full width of its section on the deal form */
 
-/* the whole panel: a soft box that fills the field's width */
+/* the card: white box, soft shadow, thick colored line on the left (the color only helps, the word says it) */
 .vn-health {
     box-sizing: border-box;
     width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #d1d1d1;
-    border-radius: 6px;
+    padding: 14px 18px;
+    border: 1px solid #e1dfdd;
+    border-left: 6px solid #8a8886;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     font-family: "Segoe UI", sans-serif;     /* same font as the model-driven form */
     font-size: 14px;
     color: #242424;
-    background: #ffffff;
 }
+.vn-card-healthy          { border-left-color: #107c10; }
+.vn-card-at-risk          { border-left-color: #c19c00; }
+.vn-card-closed           { border-left-color: #616161; }
+.vn-card-data-unavailable { border-left-color: #8a8886; border-left-style: dashed; }
 
-/* keyboard focus: a clear outline when Tab reaches the panel */
+/* keyboard focus: a clear outline when Tab reaches the card */
 .vn-health:focus {
     outline: 2px solid #0f6cbd;
     outline-offset: 2px;
 }
 
-/* the status line: "⚠ At Risk" (symbol + word, the color only helps) */
+/* top line: "Deal health"  [⚠ At Risk]  ......  Checked at 15:44 */
+.vn-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;          /* narrow screen: "Checked at" goes to the next line */
+    gap: 10px 14px;
+}
+.vn-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* the status pill: symbol + word */
 .vn-status {
     display: inline-block;
-    padding: 3px 10px;
-    border-radius: 4px;
+    padding: 3px 12px;
+    border-radius: 999px;
     font-weight: 600;
+    font-size: 13px;
     border: 1px solid transparent;
 }
-.vn-healthy          { background: #dff6dd; color: #0e700e; border-color: #0e700e; }
-.vn-at-risk          { background: #fff4ce; color: #8a5300; border-color: #8a5300; }
-.vn-closed           { background: #f0f0f0; color: #424242; border-color: #616161; }
+.vn-healthy          { background: #dff6dd; color: #0e700e; border-color: #9fd89f; }
+.vn-at-risk          { background: #fff4ce; color: #8a5300; border-color: #f0d36b; }
+.vn-closed           { background: #f0f0f0; color: #424242; border-color: #c8c6c4; }
 .vn-data-unavailable { background: #f5f5f5; color: #424242; border-color: #8a8886; border-style: dashed; }
 
-/* the reasons: a short bullet list under the status */
-.vn-reasons {
-    margin: 8px 0 10px;
-    padding-left: 18px;
-}
-
-/* the facts: label on the left, value on the right */
-.vn-facts {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 3px 12px;
-    margin: 8px 0 0;
-}
-.vn-facts dt { color: #616161; }
-.vn-facts dd { margin: 0; overflow-wrap: anywhere; }   /* a long Next Step wraps, never overflows */
-
-/* small "Checked at" line at the bottom right */
+/* "Checked at 15:44": small, pushed to the right */
 .vn-time {
-    margin-top: 8px;
+    margin-left: auto;
     font-size: 12px;
     color: #616161;
-    text-align: right;
 }
 
-/* narrow form (phone, side panel): label above its value */
-@media (max-width: 360px) {
-    .vn-facts { grid-template-columns: 1fr; }
-    .vn-facts dd { margin-bottom: 4px; }
+/* the reasons: a soft yellow box with one line per reason */
+.vn-reasons {
+    margin: 12px 0 0;
+    padding: 8px 12px 8px 30px;
+    background: #fffbf0;
+    border: 1px solid #f3e3a8;
+    border-radius: 6px;
+}
+.vn-reasons li { margin: 2px 0; }
+
+/* the facts: small boxes side by side, as many per row as the width allows */
+/* wide form: 5 in one row; tablet: 2-3 per row; phone: 1 per row */
+.vn-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 14px 0 0;
+}
+.vn-fact {
+    padding: 8px 12px;
+    background: #faf9f8;
+    border: 1px solid #edebe9;
+    border-radius: 6px;
+}
+.vn-fact dt {
+    font-size: 12px;
+    color: #616161;
+    margin-bottom: 2px;
+}
+.vn-fact dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;   /* a long Next Step wraps, never overflows */
 }
