@@ -1,0 +1,63 @@
+/* PCF01 Deal Health panel: the look (BRD 8.5: responsive, not color-only, readable) */
+
+/* the whole panel: a soft box that fills the field's width */
+.vn-health {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d1d1;
+    border-radius: 6px;
+    font-family: "Segoe UI", sans-serif;     /* same font as the model-driven form */
+    font-size: 14px;
+    color: #242424;
+    background: #ffffff;
+}
+
+/* keyboard focus: a clear outline when Tab reaches the panel */
+.vn-health:focus {
+    outline: 2px solid #0f6cbd;
+    outline-offset: 2px;
+}
+
+/* the status line: "⚠ At Risk" (symbol + word, the color only helps) */
+.vn-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+.vn-healthy          { background: #dff6dd; color: #0e700e; border-color: #0e700e; }
+.vn-at-risk          { background: #fff4ce; color: #8a5300; border-color: #8a5300; }
+.vn-closed           { background: #f0f0f0; color: #424242; border-color: #616161; }
+.vn-data-unavailable { background: #f5f5f5; color: #424242; border-color: #8a8886; border-style: dashed; }
+
+/* the reasons: a short bullet list under the status */
+.vn-reasons {
+    margin: 8px 0 10px;
+    padding-left: 18px;
+}
+
+/* the facts: label on the left, value on the right */
+.vn-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 3px 12px;
+    margin: 8px 0 0;
+}
+.vn-facts dt { color: #616161; }
+.vn-facts dd { margin: 0; overflow-wrap: anywhere; }   /* a long Next Step wraps, never overflows */
+
+/* small "Checked at" line at the bottom right */
+.vn-time {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #616161;
+    text-align: right;
+}
+
+/* narrow form (phone, side panel): label above its value */
+@media (max-width: 360px) {
+    .vn-facts { grid-template-columns: 1fr; }
+    .vn-facts dd { margin-bottom: 4px; }
+}

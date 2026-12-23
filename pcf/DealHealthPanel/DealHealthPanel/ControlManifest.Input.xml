@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<!-- start of the manifest: Power Apps reads this file (not the code) to know the control -->
+<manifest>
+  <!-- PCF01: Deal Health panel on the Opportunity form (BRD 8.5) -->
+  <!-- shows if a deal needs attention and why; it only READS the deal, never writes -->
+
+  <!-- the control itself:
+       namespace="VN"                 -> family name; full name = VN.DealHealthPanel
+       constructor="DealHealthPanel"  -> must be the SAME name as the class in index.ts
+       version="0.0.1"                -> raise it (0.0.2, 0.0.3...) on every new import, else Power Apps keeps the old one
+       display-name-key               -> the name you see in the form designer when you choose the control
+       description-key                -> the small text under that name in the designer
+       control-type="standard"        -> a normal control that draws its own HTML -->
+  <control namespace="VN" constructor="DealHealthPanel" version="0.0.2"
+           display-name-key="Deal Health Panel"
+           description-key="Shows if an open deal is Healthy or At Risk, and why (BR30)"
+           control-type="standard">
+
+    <!-- does the control call a website outside Dataverse? -->
+    <!-- false = no (it only reads the deal fields), so it is NOT a premium control -->
+    <external-service-usage enabled="false">
+    <!-- end of the external-service part (nothing inside: no outside website) -->
+    </external-service-usage>
+
+        <!-- ===== the 6 deal fields the panel READS (BRD 8.5: "Manifest inputs are precisely...") ===== -->
+    <!-- each property:
+         name             -> its name in index.ts: context.parameters.<name>
+         display-name-key -> its name in the form designer
+         description-key  -> small help text in the designer
+         of-type          -> the kind of column it accepts
+         usage="bound"    -> linked to a real column of the deal (we only read it, no output)
+         required         -> true only for the field the control sits on -->
+    <!-- Wael Company deal: last progress 20 Dec 18:29, close 31 Jan, follow-up 28 Dec, stage Qualify, Open -->
+
+    <!-- 1. last real progress (date AND time: the server writes "now" in EXT11/EXT12) -->
+    <!-- the control sits on this field in the form, so it is the required one -->
+    <property name="lastProgressOn" display-name-key="Last Progress On"
+              description-key="vn_lastprogresson"
+              of-type="DateAndTime.DateAndTime" usage="bound" required="true" />
+
+    <!-- 2. when the customer should decide (date only) -->
+    <property name="expectedCloseDate" display-name-key="Expected Close Date"
+              description-key="vn_expectedclosedate"
+              of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+
+    <!-- 3. when the rep must contact the customer again (date only) -->
+    <property name="nextFollowupDate" display-name-key="Next Follow-up Date"
+              description-key="vn_nextfollowupdate"
+              of-type="DateAndTime.DateOnly" usage="bound" required="false" />
+
+    <!-- 4. stage of the deal: Qualify, Develop, Propose, Close (a choice) -->
+    <property name="stage" display-name-key="Stage"
+              description-key="vn_stage"
+              of-type="OptionSet" usage="bound" required="false" />
+
+    <!-- 5. Open or closed (Won / Lost): a closed deal has no risk -->
+    <property name="stateCode" display-name-key="Status"
+              description-key="statecode"
+              of-type="OptionSet" usage="bound" required="false" />
+
+    <!-- 6. what the rep plans to do next (text, shown in the panel) -->
+    <property name="nextStep" display-name-key="Next Step"
+              description-key="vn_nextstep"
+              of-type="SingleLine.Text" usage="bound" required="false" />
+
+        <!-- ===== the files of the control ===== -->
+    <resources>
+      <!-- the code: init, updateView, getOutputs, destroy -->
+      <code path="index.ts" order="1" />
+      <!-- the look (we create this file next: css folder + DealHealthPanel.css) -->
+      <css path="css/DealHealthPanel.css" order="1" />
+    </resources>
+
+  <!-- end of the control -->
+  </control>
+<!-- end of the manifest -->
+</manifest>
