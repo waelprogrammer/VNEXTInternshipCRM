@@ -1,0 +1,28 @@
+/* ===== index.css: the base of the WHOLE page (loaded once by main.tsx) ===== */
+/* same font and colors as the CRM forms, so the Workbench feels like the same product */
+
+/* every box counts its padding INSIDE its width (no surprise overflow) */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* the page: light grey background like the model-driven app, the form font, normal text color */
+body {
+    margin: 0;
+    background: #f5f5f5;
+    color: #242424;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* buttons and inputs use the same font as the page (browsers use another one by default) */
+button, input, select, textarea {
+    font: inherit;
+}
+
+/* keyboard users always see where they are (PDF 8.5: keyboard access) */
+:focus-visible {
+    outline: 2px solid #0f6cbd;
+    outline-offset: 2px;
+}

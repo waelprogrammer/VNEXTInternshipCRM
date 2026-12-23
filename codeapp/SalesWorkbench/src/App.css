@@ -1,0 +1,111 @@
+/* ===== App.css: the shell of the Workbench (header, tabs, screen, state boxes) ===== */
+
+/* the whole app: centered, never wider than 1100px, full width on a phone */
+.app {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px 24px;
+}
+
+/* 1. header: app name on the left, "Signed in: Rep A1 (Sales A)" on the right */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;               /* phone: the user goes under the title */
+    gap: 8px 16px;
+    padding: 16px 0 12px;
+}
+.app-header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+/* the signed-in user: a small grey pill */
+.who {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #e1dfdd;
+    color: #424242;
+    font-size: 13px;
+}
+
+/* 2. the tabs: two buttons with a line under them */
+.tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid #e1dfdd;
+}
+.tabs button {
+    padding: 10px 18px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;   /* invisible line, takes the space */
+    color: #424242;
+    font-weight: 600;
+    cursor: pointer;
+}
+.tabs button:hover {
+    color: #0f6cbd;
+}
+/* the open tab: blue text + blue line (aria-selected="true" is set by App.tsx) */
+.tabs button[aria-selected="true"] {
+    color: #0f6cbd;
+    border-bottom-color: #0f6cbd;
+}
+
+/* 3. the screen under the tabs: a white card */
+.screen {
+    margin-top: 16px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e1dfdd;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    min-height: 200px;
+}
+
+/* ===== the state box (StatusView) ===== */
+.status {
+    padding: 24px 16px;
+    text-align: center;
+    color: #424242;
+}
+.status p {
+    margin: 4px 0;
+}
+/* inside the header (while we ask "who am I?"), the box is small and on one line */
+.app-header .status {
+    padding: 0;
+    text-align: right;
+    font-size: 13px;
+}
+/* denied: soft red; error: soft yellow (the WORDS say it too, never color alone) */
+.status-denied {
+    background: #fdf3f4;
+    border: 1px solid #eeacb2;
+    border-radius: 6px;
+    color: #a4262c;
+}
+.status-error {
+    background: #fffbf0;
+    border: 1px solid #f3e3a8;
+    border-radius: 6px;
+}
+/* the server's sentence with its (Ref: ...): smaller, grey */
+.status-detail {
+    font-size: 12px;
+    color: #616161;
+    overflow-wrap: anywhere;
+}
+/* the Retry button */
+.status button {
+    margin-top: 8px;
+    padding: 6px 16px;
+    background: #0f6cbd;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
