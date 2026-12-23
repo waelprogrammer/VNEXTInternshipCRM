@@ -109,3 +109,18 @@
     border-radius: 4px;
     cursor: pointer;
 }
+
+/* ===== Today screen ===== */
+/* the 4 lists: 2 per row on a laptop, 1 per row on a phone (auto-fit = as many as fit, each at least 420px) */
+.today { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+@media (max-width: 520px) { .today { grid-template-columns: 1fr; } }
+/* the title of each list */
+.section h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+/* the list itself: no bullets, no indent */
+.rows { list-style: none; margin: 0; padding: 0; }
+/* one row: name on top, details under it, a thin line between rows */
+.row { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #edebe9; }
+/* the grey small text (company, next step, dates) */
+.muted { color: #616161; font-size: 13px; }
+/* the risk reasons of a deal: small, amber, with the ⚠ symbol (never color alone) */
+.reasons { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; color: #8a5300; }

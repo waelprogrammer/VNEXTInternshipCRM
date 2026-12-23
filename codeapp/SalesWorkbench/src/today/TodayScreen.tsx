@@ -1,0 +1,113 @@
+// ===== TodayScreen.tsx: "what do I do today?" =====
+// 4 lists of the signed-in rep: due leads, due tasks, due calls, deals at risk (each one = a ListSection)
+
+// useCallback = keep the SAME function between redraws (so each list asks Dataverse only once, not forever)
+import { useCallback } from "react";
+// the signed-in user's type (id, name, business unit)
+import type { SignedInUser } from "../session";
+
+// the 4 questions, the deal reasons, and the Row type (one row = name -> value)
+import { dueLeads, dueTasks, dueCalls, riskyDeals, dealReasons, type Row } from "./todayData";
+// Piece 1 of 3c: the reusable list "machine" for the 3 new lists
+import { ListSection } from "./ListSection";
+
+
+// helper
+
+// a date for people: "2026-12-19T09:00:00Z" -> "19 Dec 2026"; empty -> "—"
+function day(value: unknown): string {
+    if (!value) { return "—"; }
+    return new Date(String(value)).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+}
+
+
+// {
+//   subject: "Send the lab layout to Wael School",
+//   _regardingobjectid_value: "af515f43-b7fe-…",                           // raw: a GUID
+//   "_regardingobjectid_value@OData.Community.Display.V1.FormattedValue": "Wael School - computer lab"   // label
+// }
+// to get this :  "Wael School - computer lab"
+
+// example: label(task, "phonenumber") // row is the task / the property and then i get the correct value
+function label(row: Row, column: string): string {
+    return String(row[column + "@OData.Community.Display.V1.FormattedValue"] ?? row[column] ?? "");
+}
+
+
+
+// the screen receives ONE prop: the user Dataverse confirmed (App.tsx gives it)
+// "{ user }: { user: SignedInUser }" = take "user" out of the props, its type is SignedInUser
+export function TodayScreen({ user }: { user: SignedInUser }) {
+    // (the loading / rows / error memory of each list now lives INSIDE ListSection)
+
+
+
+
+
+
+    // the 3 new questions, each bound to THIS user's id
+    // useCallback + [user.id] = the SAME function between redraws -> ListSection asks only once
+    const loadLeads = useCallback(() => dueLeads(user.id), [user.id]); // if the user change we call them another time
+    const loadTasks = useCallback(() => dueTasks(user.id), [user.id]);
+    const loadCalls = useCallback(() => dueCalls(user.id), [user.id]);
+    const loadDeals = useCallback(() => riskyDeals(user.id), [user.id]);
+
+
+
+
+
+    // what the screen draws
+    return (
+        <div className="today">
+            {/* title = the text on top; load = the prepared question; row = how ONE lead looks */}
+            <ListSection title="Due leads" load={loadLeads} row={(lead) => (
+
+                <li className="row" key={String(lead.vn_leadid)}>
+                    {/* the topic in bold, e.g. "Wael Florist - 1 laptop" */}
+                    <strong>{String(lead.vn_name)}</strong>
+                    {/* company · next step · follow-up date ("Wael Florist · Next step: Call to ask · Follow-up: 20 Dec 2026") */}
+                    {
+                        /* 
+                            ?? "—" = show a dash if empty; 
+                            day() = "2026-12-20" -> "20 Dec 2026" 
+                        */
+                    }
+                    <span className="muted">
+                        {String(lead.vn_companyname ?? "—")} · Next step: {String(lead.vn_nextstep ?? "—")} · Follow-up: {day(lead.vn_nextfollowupdate)}
+                    </span>
+                </li>
+            )} />
+
+            {/* 2. due tasks: subject + the lead/deal it is about + due date + priority */}
+            <ListSection title="Due tasks" load={loadTasks} row={(task) => (
+                <li className="row" key={String(task.activityid)}>
+                    <strong>{String(task.subject)}</strong>
+                    <span className="muted">{label(task, "_regardingobjectid_value")} · Due {day(task.scheduledend)} · {label(task, "prioritycode")}</span>
+                </li>
+            )} />
+
+            {/* 3. due calls: same as tasks + the phone number to call */}
+            <ListSection title="Due calls" load={loadCalls} row={(call) => (
+                <li className="row" key={String(call.activityid)}>
+                    <strong>{String(call.subject)}</strong>
+                    <span className="muted">{label(call, "_regardingobjectid_value")} · ☎ {String(call.phonenumber ?? "—")} · Due {day(call.scheduledend)}</span>
+                </li>
+            )} />
+
+            {/* 4. deals at risk or closing: name + stage · total + the reasons with ⚠ (never color alone) */}
+            <ListSection title="Deals at risk or closing" load={loadDeals} row={(deal) => (
+                <li className="row" key={String(deal.vn_opportunityid)}>
+                    <strong>{String(deal.vn_name)}</strong>
+                    <span className="muted">{label(deal, "vn_stage")} · {label(deal, "vn_total")} · Close {day(deal.vn_expectedclosedate)}</span>
+                    {/* dealReasons (Part 3b) = "Expected close ... is past", "No progress for 24 days" */}
+                    <ul className="reasons">
+                        {
+                            dealReasons(deal).map((r) => <li key={r}>⚠ {r}</li>)
+                        }
+                    </ul>
+                </li>
+            )} />
+            {/* end of the 4 lists */}
+        </div>
+    );
+}
