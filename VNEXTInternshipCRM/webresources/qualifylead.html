@@ -494,12 +494,10 @@
             Xrm.WebApi.online.execute(request) // call EXT10
                 .then(function (response) { return response.json(); }) // OutputParameters
                 .then(function (result) {
-                    Xrm.Navigation.openForm(
-                        {
-                            entityName: "vn_opportunity",// wich table (form of opportunity)
-                            entityId: result.OpportunityId // wich record
-                        }
-                    );   // open the new deal
+                    // Qualify worked: leave the new deal id for the Lead form, then close the popup
+                    // (the Lead form opens the deal, in the same window, not the popup)
+                    sessionStorage.setItem("vn_qualified_deal", result.OpportunityId);
+                    window.close();
                 })
                 .catch(function (e) {
                     showError(e.message); // message thrown by the plugin
