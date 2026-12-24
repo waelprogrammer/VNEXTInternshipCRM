@@ -127,3 +127,18 @@
 /* "Load more": a blue button under the list (grey + "Loading…" while the next page comes) */
 .more { margin-top: 8px; padding: 6px 14px; background: #0f6cbd; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
 .more:disabled { opacity: 0.6; cursor: default; }
+
+/* ===== Edit plan (LeadRow) ===== */
+/* a button that looks like a blue link ("Edit plan", "Cancel") */
+button.link { align-self: flex-start; background: none; border: none; padding: 0; color: #0f6cbd; font-size: 13px; cursor: pointer; text-decoration: underline; }
+button.link:disabled { color: #a19f9d; cursor: default; }
+/* the small edit box under the lead: Next step + Follow-up date + Save / Cancel, side by side (wraps on a phone) */
+.editor { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 6px; padding: 8px; background: #f5f5f5; border-radius: 4px; }
+/* each label holds its title on top and its input under it */
+.editor label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #616161; }
+.editor input { padding: 5px 8px; border: 1px solid #c8c6c4; border-radius: 4px; font-size: 13px; }
+/* the Save button: blue like "Load more" */
+.editor button:not(.link) { padding: 6px 14px; background: #0f6cbd; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
+.editor button:disabled { opacity: 0.6; cursor: default; }
+/* the save error, in red, with words (not color alone) */
+.problem { width: 100%; margin: 0; color: #a4262c; font-size: 13px; }

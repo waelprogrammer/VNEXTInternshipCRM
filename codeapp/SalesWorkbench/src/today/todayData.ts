@@ -241,3 +241,39 @@ export function dealReasons(deal: Row): string[] {
     return reasons;
 }
 ////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+// ===== save the "plan" of one lead =====
+// the plan = 2 things only: the Next Step and the follow-up date
+// example: Wael calls Wael Florist, then he writes:
+//   Next Step = "Send the quote"
+//   Follow-up = 28 Dec 2026
+// and this function saves these 2 things in Dataverse
+
+// leadId   = which lead we change (its id)
+// nextStep = the new Next Step text, example "Send the quote"
+// followUp = the new follow-up date, example "2026-12-28"
+export async function saveLeadPlan(leadId: string, nextStep: string, followUp: string): Promise<void> {
+
+    // update = change a lead that already exists
+    // we send only the 2 fields; all the other fields of the lead stay as they are
+    const result = await Vn_leadsService.update(leadId, {
+        vn_nextstep: nextStep,           // the new Next Step
+        vn_nextfollowupdate: followUp,   // the new follow-up date
+    });
+
+    // if Dataverse refused (example: the date is empty)
+    // we stop and send its message to the screen, so Wael can read it
+    if (!result.success) {
+        throw result.error ?? new Error("The lead could not be saved.");
+    }
+
+    // if it worked we give back nothing (Promise<void> = "nothing to give back")
+}

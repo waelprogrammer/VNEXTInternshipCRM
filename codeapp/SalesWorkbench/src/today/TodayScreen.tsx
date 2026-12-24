@@ -12,6 +12,12 @@ import { dueLeads, dueTasks, dueCalls, riskyDeals, dealReasons, type Row } from 
 import { ListSection } from "./ListSection";
 
 
+// one lead row with the "Edit plan" button
+import { LeadRow } from "./LeadRow";
+
+
+
+
 // helper
 
 // a date for people: "2026-12-19T09:00:00Z" -> "19 Dec 2026"; empty -> "—"
@@ -55,30 +61,33 @@ export function TodayScreen({ user }: { user: SignedInUser }) {
     // what the screen draws
     return (
         <div className="today">
-            {/* title = the text on top; load = the prepared question; row = how ONE lead looks */}
-            <ListSection title="Due leads" load={loadLeads} row={(lead) => (
 
-                <li className="row" key={String(lead.vn_leadid)}>
-                    {/* the topic in bold, e.g. "Wael Florist - 1 laptop" */}
-                    <strong>{String(lead.vn_name)}</strong>
-                    {/* company · next step · follow-up date ("Wael Florist · Next step: Call to ask · Follow-up: 20 Dec 2026") */}
+            {/* title = the text on top; load = the prepared question; row = how ONE lead looks */}
+            {/* 1. due leads: each lead is a LeadRow (with the "Edit plan" button) */}
+            <ListSection title="Due leads" load={loadLeads} row={(lead) => (
+                // key = the lead id (React needs it); lead = the lead to show
+                <LeadRow key={String(lead.vn_leadid)} lead={lead} />
+            )} />
+
+
+            {/* 2. due tasks: subject + the lead/deal it is about + due date + priority */}
+            {/* title = the text on top; load = the prepared question; row = how ONE task looks */}
+            <ListSection title="Due tasks" load={loadTasks} row={(task) => (
+
+                <li className="row" key={String(task.activityid)}>
+                    {/* the subject in bold, e.g. "Send the lab layout to Wael School" */}
+                    <strong>{String(task.subject)}</strong>
+                    {/* about what · due date · priority ("Wael School - computer lab · Due 19 Dec 2026 · High") */}
                     {
-                        /* 
-                            ?? "—" = show a dash if empty; 
-                            day() = "2026-12-20" -> "20 Dec 2026" 
+                        /*
+                            label(task, "_regardingobjectid_value") = the NAME of the lead/deal, not its GUID
+                            day() = "2026-12-19T09:00:00Z" -> "19 Dec 2026"
+                            label(task, "prioritycode") = 2 -> "High" (the text, not the number)
                         */
                     }
                     <span className="muted">
-                        {String(lead.vn_companyname ?? "—")} · Next step: {String(lead.vn_nextstep ?? "—")} · Follow-up: {day(lead.vn_nextfollowupdate)}
+                        {label(task, "_regardingobjectid_value")} · Due {day(task.scheduledend)} · {label(task, "prioritycode")}
                     </span>
-                </li>
-            )} />
-
-            {/* 2. due tasks: subject + the lead/deal it is about + due date + priority */}
-            <ListSection title="Due tasks" load={loadTasks} row={(task) => (
-                <li className="row" key={String(task.activityid)}>
-                    <strong>{String(task.subject)}</strong>
-                    <span className="muted">{label(task, "_regardingobjectid_value")} · Due {day(task.scheduledend)} · {label(task, "prioritycode")}</span>
                 </li>
             )} />
 
