@@ -36,6 +36,23 @@ import { Vn_opportunitiesService } from "../generated/services/Vn_opportunitiesS
 // example: { vn_name: "Wael Florist - 1 laptop", vn_nextfollowupdate: "2026-12-20", ... }
 export type Row = Record<string, unknown>;
 
+
+
+//////////////
+// ONE page of a list = the rows of this page + the bookmark to get the next page
+// Rep A1 with 120 tasks, 1st page: { rows: [50 tasks], next: "…page2…" }
+//                         last page: { rows: [20 tasks], next: undefined }  -> no more pages
+export interface Page {
+    // the rows of THIS page (at most 50)
+    rows: Row[];
+    // the skipToken Dataverse gave: there IS a next page; undefined = this was the last page
+    // "?" = it can be missing
+    next?: string;
+}
+//////////////
+
+
+
 // today as a calendar day in UTC (the PDF says "UTC Today"), e.g. "2026-12-23"
 export function todayUtc(): string {
     // new Date()          -> now:                 23 Dec 2026, 21:50 Beirut
@@ -46,8 +63,9 @@ export function todayUtc(): string {
 
 // my OPEN leads with follow-up today or before, the oldest first
 // userId = the ID of the signed-in rep (the one Dataverse confirmed in session.ts with eq-userid)
-// "Promise<Row[]>" = it gives back, LATER, a list of leads (Row[] = list of rows)
-export async function dueLeads(userId: string): Promise<Row[]> {
+// skipToken? = the bookmark of the page to get; empty = the FIRST page
+// Promise<Page> = it gives back, later, the rows + the next bookmark
+export async function dueLeads(userId: string, skipToken?: string): Promise<Page> {
 
     const result = await Vn_leadsService.getAll({
         // WHICH leads (Dataverse filters them on the server, not the browser):
@@ -62,6 +80,8 @@ export async function dueLeads(userId: string): Promise<Row[]> {
         select: ["vn_leadid", "vn_name", "vn_companyname", "vn_nextstep", "vn_nextfollowupdate"],
         // HOW MANY: at most 50 rows in one answer (PDF 8.5: "pages of at most 50")
         maxPageSize: 50,
+        // which page: empty = page 1; the token Dataverse gave last time = the next page
+        skipToken: skipToken,
     });
 
     // success = false -> Dataverse said no (no rights, network...)
@@ -71,9 +91,8 @@ export async function dueLeads(userId: string): Promise<Row[]> {
         throw result.error ?? new Error("Could not read the due leads.");
     }
 
-    // it worked: give back the rows as our simple Row type
-    // "as unknown as Row[]" = the same trick as session.ts: treat them as plain "name -> value" bags
-    return result.data as unknown as Row[];
+    // the rows of this page + Dataverse's bookmark for the next page (undefined = no more)
+    return { rows: result.data as unknown as Row[], next: result.skipToken };
 }
 
 
@@ -87,7 +106,8 @@ export async function dueLeads(userId: string): Promise<Row[]> {
 
 // my UNFINISHED tasks due today or before
 // Rep A1 -> "Send the lab layout to Wael School" (19 Dec), "Send the phone prices to Wael Bakery" (20 Dec)
-export async function dueTasks(userId: string): Promise<Row[]> {
+// skipToken? = the bookmark of the page to get; empty = the FIRST page
+export async function dueTasks(userId: string, skipToken?: string): Promise<Page> {
     // ask Dataverse ONE question and wait for the answer
     const result = await TasksService.getAll({
         // scheduledend le ${today}T23:59:59Z -> due before the end of today (a task has a date AND an hour)
@@ -96,18 +116,21 @@ export async function dueTasks(userId: string): Promise<Row[]> {
         orderBy: ["scheduledend asc", "prioritycode desc"],
         select: ["activityid", "subject", "scheduledend", "prioritycode", "_regardingobjectid_value"],
         maxPageSize: 50,
+        // which page: empty = page 1; the token Dataverse gave last time = the next page
+        skipToken: skipToken,
     });
     // refused or failed -> stop and pass the error to the screen (Denied or Error)
     if (!result.success) {
         throw result.error ?? new Error("Could not read the due tasks.");
     }
-    // give back plain "name -> value" rows
-    return result.data as unknown as Row[];
+    // the rows of this page + Dataverse's bookmark for the next page (undefined = no more)
+    return { rows: result.data as unknown as Row[], next: result.skipToken };
 }
 
 // my UNFINISHED phone calls due today or before (same rules as tasks + the phone number)
 // Rep A1 -> "Call Wael Florist" (20 Dec, +961 70 100 007)
-export async function dueCalls(userId: string): Promise<Row[]> {
+// skipToken? = the bookmark of the page to get; empty = the FIRST page
+export async function dueCalls(userId: string, skipToken?: string): Promise<Page> {
     // the same question, on the phone call table
     const result = await PhonecallsService.getAll({
         // the same 3 conditions as dueTasks: open, mine, due before the end of today
@@ -116,11 +139,14 @@ export async function dueCalls(userId: string): Promise<Row[]> {
         orderBy: ["scheduledend asc", "prioritycode desc"],
         select: ["activityid", "subject", "scheduledend", "prioritycode", "phonenumber", "_regardingobjectid_value"],
         maxPageSize: 50,
+        // which page: empty = page 1; the token Dataverse gave last time = the next page
+        skipToken: skipToken,
     });
     if (!result.success) {
         throw result.error ?? new Error("Could not read the due calls.");
     }
-    return result.data as unknown as Row[];
+    // the rows of this page + Dataverse's bookmark for the next page (undefined = no more)
+    return { rows: result.data as unknown as Row[], next: result.skipToken };
 }
 
 /////////////////////////////////////////////////////////
@@ -142,7 +168,8 @@ export function addDaysUtc(days: number): string {
 }
 
 // my OPEN deals that are at risk (BR30) OR closing in the next 14 days
-export async function riskyDeals(userId: string): Promise<Row[]> {
+// skipToken? = the bookmark of the page to get; empty = the FIRST page
+export async function riskyDeals(userId: string, skipToken?: string): Promise<Page> {
     // the moment "14 days ago" as full date + time text, e.g. "2026-12-09T20:31:00.000Z"
     // 14 * 24 * 60 * 60 * 1000 = 14 days in milliseconds; Date.now() - that = 14 days ago
     const staleBefore = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
@@ -163,11 +190,14 @@ export async function riskyDeals(userId: string): Promise<Row[]> {
         select: ["vn_opportunityid", "vn_name", "vn_total", "vn_stage", "vn_expectedclosedate",
             "vn_nextfollowupdate", "vn_lastprogresson", "vn_nextstep"],
         maxPageSize: 50,
+        // which page: empty = page 1; the token Dataverse gave last time = the next page
+        skipToken: skipToken,
     });
     if (!result.success) {
         throw result.error ?? new Error("Could not read the deals.");
     }
-    return result.data as unknown as Row[];
+    // the rows of this page + Dataverse's bookmark for the next page (undefined = no more)
+    return { rows: result.data as unknown as Row[], next: result.skipToken };
 }
 
 

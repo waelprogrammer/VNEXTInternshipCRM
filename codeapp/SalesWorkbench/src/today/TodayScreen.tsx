@@ -42,18 +42,14 @@ export function TodayScreen({ user }: { user: SignedInUser }) {
 
 
 
-
-
-
     // the 3 new questions, each bound to THIS user's id
     // useCallback + [user.id] = the SAME function between redraws -> ListSection asks only once
-    const loadLeads = useCallback(() => dueLeads(user.id), [user.id]); // if the user change we call them another time
-    const loadTasks = useCallback(() => dueTasks(user.id), [user.id]);
-    const loadCalls = useCallback(() => dueCalls(user.id), [user.id]);
-    const loadDeals = useCallback(() => riskyDeals(user.id), [user.id]);
-
-
-
+    // (token?: string) = the bookmark ListSection gives on "Load more"; empty = page 1
+    // we PASS it to the question, else "Load more" would ask page 1 again (the same rows twice)
+    const loadLeads = useCallback((token?: string) => dueLeads(user.id, token), [user.id]); // if the user change we call them another time
+    const loadTasks = useCallback((token?: string) => dueTasks(user.id, token), [user.id]);
+    const loadCalls = useCallback((token?: string) => dueCalls(user.id, token), [user.id]);
+    const loadDeals = useCallback((token?: string) => riskyDeals(user.id, token), [user.id]);
 
 
     // what the screen draws
