@@ -142,3 +142,45 @@ button.link:disabled { color: #a19f9d; cursor: default; }
 .editor button:disabled { opacity: 0.6; cursor: default; }
 /* the save error, in red, with words (not color alone) */
 .problem { width: 100%; margin: 0; color: #a4262c; font-size: 13px; }
+
+/* ===== Qualify screen ===== */
+/* the whole screen: one column, not wider than 720px (easy to read), space between the parts */
+.qualify { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+/* a form field: its title on top, the box under it */
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #424242; }
+.field select, .field input { padding: 7px 10px; border: 1px solid #c8c6c4; border-radius: 4px; font-size: 14px; font-weight: 400; }
+/* the read-only summary card: light grey, rounded */
+.summary { padding: 14px 16px; background: #f5f5f5; border: 1px solid #edebe9; border-radius: 8px; }
+.summary h2 { margin: 0 0 10px; font-size: 16px; }
+/* the name: value pairs in a grid (2-3 per row on a laptop, 1 on a phone) */
+.summary dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 16px; margin: 0; }
+.summary dt { font-size: 12px; color: #616161; }
+.summary dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+/* the 3 customer paths: a light box with the title "Customer" on its border */
+.paths { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 10px 14px; border: 1px solid #c8c6c4; border-radius: 8px; }
+.paths legend { padding: 0 4px; font-size: 13px; font-weight: 600; color: #424242; }
+/* one choice line: the circle then the text, the whole line is clickable */
+.choice { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+/* the company search: the box + the Search button side by side (wraps on a phone) */
+.picker { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.picker .field { flex: 1 1 240px; }
+.picker button { padding: 7px 16px; background: #0f6cbd; color: #ffffff; border: none; border-radius: 4px; cursor: pointer; }
+.picker button:disabled { opacity: 0.6; cursor: default; }
+/* the result list: full width under the search, no bullets, a thin line between lines */
+.pick-list { width: 100%; list-style: none; margin: 0; padding: 0; border: 1px solid #edebe9; border-radius: 4px; }
+.pick-list li { padding: 8px 10px; border-bottom: 1px solid #edebe9; }
+.pick-list li:last-child { border-bottom: none; }
+/* the main blue button of the Qualify screen ("Qualify…", "Yes, qualify") */
+button.primary { align-self: flex-start; padding: 8px 20px; background: #0f6cbd; color: #ffffff; border: none; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; }
+button.primary:disabled { background: #c8c6c4; cursor: default; }
+/* the confirm box: light blue, with the buttons side by side under the list */
+.confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 16px; background: #ebf3fc; border: 1px solid #b4d6fa; border-radius: 8px; }
+.confirm p, .confirm ul { width: 100%; margin: 0; }
+.confirm ul { padding-left: 20px; font-size: 14px; }
+/* the green "Lead qualified" box with the new IDs */
+.done { padding: 14px 16px; background: #f1faf1; border: 1px solid #9fd89f; border-radius: 8px; color: #0e700e; }
+.done p { margin: 0 0 10px; font-size: 15px; }
+.done dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 12px; }
+.done dl div { display: contents; }
+.done dt { font-size: 13px; color: #616161; }
+.done dd { margin: 0; font-family: Consolas, monospace; font-size: 13px; color: #242424; overflow-wrap: anywhere; }

@@ -15,6 +15,8 @@ import "./App.css";
 
 // the Today screen (Part 2: the due leads of the signed-in rep)
 import { TodayScreen } from "./today/TodayScreen";
+// the Qualify screen (Part 5)
+import { QualifyScreen } from "./qualify/QualifyScreen";
 
 // the 2 tabs: only these 2 words are allowed
 type Tab = "today" | "qualify";
@@ -77,7 +79,8 @@ function App() {
         {/* "user ? A : B" = we know the user -> his Today screen; not yet -> the same state box */}
         {tab === "today" && (user ? <TodayScreen user={user} /> : <StatusView status={userStatus} />)}
         {/* show this ONLY when the Qualify tab is open */}
-        {tab === "qualify" && <StatusView status="loading" />}
+        {/* Qualify tab: the screen once we know the user; else Loading / Denied / Error */}
+        {tab === "qualify" && (user ? <QualifyScreen user={user} /> : <StatusView status={userStatus} />)}
       </main>
     </div>
   );
