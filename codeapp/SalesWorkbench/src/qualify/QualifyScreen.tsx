@@ -134,6 +134,9 @@ export function QualifyScreen({ user }: { user: SignedInUser }) {
                     setSearch("");
                     setAccounts(null);
                     setAccount(null);
+                    // a new lead -> close an old confirm box and forget an old red sentence
+                    setConfirming(false);
+                    setSendProblem("");
                 }
             })
             // failure: "denied" / "error" + the server's sentence

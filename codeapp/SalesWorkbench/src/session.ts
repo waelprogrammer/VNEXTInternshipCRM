@@ -108,7 +108,8 @@ export function statusOf(error: unknown): Status {
     // 403 = "Forbidden", or Dataverse's sentence "... is missing prvRead... privilege" -> access denied
     // "e?.status" = read status only if e exists (no crash if e is null)
     // /prv|privilege/i: a search pattern. | means OR, and i means ignore upper/lower case.
-    if (e?.status === 403 || /prv|privilege/i.test(e?.message ?? "")) {
+    // also Dataverse's other sentence: "user with id 17c3… does not have ReadAccess right(s) for record …"
+    if (e?.status === 403 || /prv|privilege|does not have \w+ ?access right/i.test(e?.message ?? "")) {
         return "denied";
     }
 
