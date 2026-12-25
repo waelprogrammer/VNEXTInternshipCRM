@@ -9,7 +9,7 @@
       <Description description="Individual B2B sales CRM for the VNEXT Internship 2026." languagecode="1033" />
     </Descriptions>
     <Version>1.0.0.0</Version>
-    <Managed>2</Managed>
+    <Managed>0</Managed>
     <Publisher>
       <UniqueName>VNEXT</UniqueName>
       <LocalizedNames>
@@ -99,6 +99,7 @@
       <RootComponent type="20" id="{96e80223-8aea-f111-84e9-6045bd0660c6}" behavior="0" />
       <RootComponent type="20" id="{a386d85c-18eb-f111-84e9-6045bd0660c6}" behavior="0" />
       <RootComponent type="29" id="{7abd63b9-42e8-f111-84e9-6045bd0660c6}" behavior="0" />
+      <RootComponent type="300" schemaName="vn_salesrepworkbench_46b70" behavior="0" />
       <RootComponent type="300" schemaName="vn_vnextsalescrmdefaultcommandlibrary_d1975" behavior="0" />
       <RootComponent type="60" id="{13ba374e-1ae8-f111-84e9-6045bd0660c6}" behavior="0" />
       <RootComponent type="60" id="{ff5173a6-19e8-f111-84e9-6045bd0660c6}" behavior="0" />
@@ -146,6 +147,18 @@
       <RootComponent type="92" id="{f98e3b50-90fc-f111-a2d0-6045bd0660c6}" behavior="0" />
     </RootComponents>
     <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="activitypointer" displayName="ActivityPointer" parentSchemaName="" solution="EmailDescriptionBlobStore_XRM (1.8)" />
+        <Dependent type="1" schemaName="activitypointer" displayName="ActivityPointer" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="phonecall" displayName="PhoneCall" parentSchemaName="" solution="Active (1.0)" />
+        <Dependent type="1" schemaName="phonecall" displayName="PhoneCall" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="msdyn_PowerAdminSettingsEmail (2.2.3602.1)" />
+        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
+      </MissingDependency>
       <MissingDependency>
         <Required type="60" displayName="Task" parentDisplayName="Task" solution="msdynce_Activities (9.0.1.2033)" id="{16654191-19ad-48ca-9e46-c4b4fbdad76f}">
           <package appName="msdynce_Activities" version="9.0.26112.261124005">msdynce_EnableUCIByDefault (9.0.26112.261124005)</package>

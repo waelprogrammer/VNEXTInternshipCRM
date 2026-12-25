@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "appId": "1aef9019-08ba-41e6-84fb-7af464a6a549",
+  "appDisplayName": "Sales Rep Workbench",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "8dd1a6ed-7b32-e415-8cd0-2bc3effc390b",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {},
+  "databaseReferences": {
+    "default.cds": {
+      "dataSources": {
+        "leads": {
+          "entitySetName": "vn_leads",
+          "logicalName": "vn_lead",
+          "isHidden": false
+        },
+        "opportunities": {
+          "entitySetName": "vn_opportunities",
+          "logicalName": "vn_opportunity",
+          "isHidden": false
+        },
+        "tasks": {
+          "entitySetName": "tasks",
+          "logicalName": "task",
+          "isHidden": false
+        },
+        "phonecalls": {
+          "entitySetName": "phonecalls",
+          "logicalName": "phonecall",
+          "isHidden": false
+        },
+        "environment_39a902ba": {
+          "entitySetName": "Environment",
+          "logicalName": "environment_39a902ba",
+          "isHidden": false
+        },
+        "accounts": {
+          "entitySetName": "accounts",
+          "logicalName": "account",
+          "isHidden": false
+        },
+        "contacts": {
+          "entitySetName": "contacts",
+          "logicalName": "contact",
+          "isHidden": false
+        },
+        "users": {
+          "entitySetName": "systemusers",
+          "logicalName": "systemuser",
+          "isHidden": false
+        }
+      },
+      "environmentVariableName": ""
+    }
+  }
+}

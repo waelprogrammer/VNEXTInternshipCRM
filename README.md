@@ -65,6 +65,16 @@ M1 documents:
 
 The business rules on top of these tables (validation, calculations, protection) come in M3.
 
+### M4 – Deal Health panel and Sales Rep Workbench (done)
+
+- **Deal Health panel** (`pcf/DealHealthPanel`): a read-only PCF at the top of the deal's Summary tab. It shows Healthy, At Risk with every reason, Closed or Data unavailable.
+- **Sales Rep Workbench** (`codeapp/SalesWorkbench`): a hosted Power Apps code app with two screens.
+  - **Today:** the rep's due leads, tasks, calls and at-risk deals, 50 per page with Load More, Edit plan, and links to each record.
+  - **Qualify:** pick a Contacted lead, choose one of the 3 customer paths, confirm, then call EXT10 as the rep.
+- Tested as Rep A1 (successful journey) and Rep B1 (denied journey).
+
+Tag: `m4`. Details, test results and the licence note: [docs/m4](docs/m4/README.md).
+
 ## Test data
 
 All test data is fake. Emails use `example.invalid`. No credentials are stored in this repository.
