@@ -6,6 +6,9 @@ import { useState } from "react";
 // the function from Part A that saves the 2 fields
 import { saveLeadPlan, type Row } from "./todayData";
 
+// builds the CRM address of one record (table + id)
+import { recordLink } from "../components/recordLink";
+
 // turn "2026-12-20" into "20 Dec 2026" (empty -> "—")
 function day(value: string): string {
     if (!value) { return "—"; }
@@ -32,7 +35,7 @@ export function LeadRow({ lead }: { lead: Row }) {
     // Dataverse's message if it refused (empty = no problem)
     const [problem, setProblem] = useState("");
 
-// [image-comments/image-20261224-200045-a9w8lw.png]    
+    // [image-comments/image-20261224-200045-a9w8lw.png]    
     // when Wael clicks Save
     function save() {
         setSaving(true);     // lock the Save button
@@ -61,8 +64,12 @@ export function LeadRow({ lead }: { lead: Row }) {
 
     return (
         <li className="row">
-            {/* the lead name in bold */}
-            <strong>{String(lead.vn_name)}</strong>
+            {/* the lead name is a link -> opens the lead's CRM form
+                href = the address; target="_blank" = in a NEW tab (the Workbench stays open)
+                rel="noopener noreferrer" = the new tab can't touch this page (safety) */}
+            <a className="record" href={recordLink("vn_lead", String(lead.vn_leadid))} target="_blank" rel="noopener noreferrer">
+                <strong>{String(lead.vn_name)}</strong>
+            </a>
 
             {/* company · next step · follow-up */}
             <span className="muted">

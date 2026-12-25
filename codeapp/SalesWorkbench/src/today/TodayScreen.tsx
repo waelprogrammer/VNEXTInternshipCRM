@@ -16,6 +16,9 @@ import { ListSection } from "./ListSection";
 import { LeadRow } from "./LeadRow";
 
 
+// builds the CRM address of one record (table + id)
+import { recordLink } from "../components/recordLink";
+
 
 
 // helper
@@ -75,8 +78,10 @@ export function TodayScreen({ user }: { user: SignedInUser }) {
             <ListSection title="Due tasks" load={loadTasks} row={(task) => (
 
                 <li className="row" key={String(task.activityid)}>
-                    {/* the subject in bold, e.g. "Send the lab layout to Wael School" */}
-                    <strong>{String(task.subject)}</strong>
+                    {/* the task subject is a link -> opens the task form ("task" = the native task table) */}
+                    <a className="record" href={recordLink("task", String(task.activityid))} target="_blank" rel="noopener noreferrer">
+                        <strong>{String(task.subject)}</strong>
+                    </a>
                     {/* about what · due date · priority ("Wael School - computer lab · Due 19 Dec 2026 · High") */}
                     {
                         /*
@@ -94,7 +99,10 @@ export function TodayScreen({ user }: { user: SignedInUser }) {
             {/* 3. due calls: same as tasks + the phone number to call */}
             <ListSection title="Due calls" load={loadCalls} row={(call) => (
                 <li className="row" key={String(call.activityid)}>
-                    <strong>{String(call.subject)}</strong>
+                    {/* the call subject is a link -> opens the phone call form ("phonecall" = the native call table) */}
+                    <a className="record" href={recordLink("phonecall", String(call.activityid))} target="_blank" rel="noopener noreferrer">
+                        <strong>{String(call.subject)}</strong>
+                    </a>
                     <span className="muted">{label(call, "_regardingobjectid_value")} · ☎ {String(call.phonenumber ?? "—")} · Due {day(call.scheduledend)}</span>
                 </li>
             )} />
@@ -102,7 +110,10 @@ export function TodayScreen({ user }: { user: SignedInUser }) {
             {/* 4. deals at risk or closing: name + stage · total + the reasons with ⚠ (never color alone) */}
             <ListSection title="Deals at risk or closing" load={loadDeals} row={(deal) => (
                 <li className="row" key={String(deal.vn_opportunityid)}>
-                    <strong>{String(deal.vn_name)}</strong>
+                    {/* the deal name is a link -> opens the deal form (with the Deal health panel + the bar) */}
+                    <a className="record" href={recordLink("vn_opportunity", String(deal.vn_opportunityid))} target="_blank" rel="noopener noreferrer">
+                        <strong>{String(deal.vn_name)}</strong>
+                    </a>
                     <span className="muted">{label(deal, "vn_stage")} · {label(deal, "vn_total")} · Close {day(deal.vn_expectedclosedate)}</span>
                     {/* dealReasons (Part 3b) = "Expected close ... is past", "No progress for 24 days" */}
                     <ul className="reasons">

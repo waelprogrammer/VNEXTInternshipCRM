@@ -184,3 +184,10 @@ button.primary:disabled { background: #c8c6c4; cursor: default; }
 .done dl div { display: contents; }
 .done dt { font-size: 13px; color: #616161; }
 .done dd { margin: 0; font-family: Consolas, monospace; font-size: 13px; color: #242424; overflow-wrap: anywhere; }
+
+/* ===== links to the CRM form ===== */
+/* the record name: keeps the normal text color, blue + underline when the mouse is on it (or keyboard focus) */
+a.record { color: inherit; text-decoration: none; }
+a.record:hover, a.record:focus-visible { color: #0f6cbd; text-decoration: underline; }
+/* the "Open the deal" link in the green box */
+.done dd a { margin-left: 8px; font-family: inherit; color: #0f6cbd; }

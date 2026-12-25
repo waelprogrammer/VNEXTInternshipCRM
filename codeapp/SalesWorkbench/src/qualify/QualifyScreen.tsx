@@ -16,6 +16,10 @@ import type { Row } from "../today/todayData";
 import { todayUtc } from "../today/todayData";
 
 
+// builds the CRM address of one record (table + id)
+import { recordLink } from "../components/recordLink";
+
+
 
 /////////////
 
@@ -352,7 +356,10 @@ export function QualifyScreen({ user }: { user: SignedInUser }) {
                         : "Lead qualified ✓"}</strong></p>
                     {/* the IDs from EXT10, e.g. Deal: d4e1… */}
                     <dl>
-                        <div><dt>Deal</dt><dd>{done.OpportunityId}</dd></div>
+                        {/* the new deal: its id + a link to open it in the CRM (new tab) */}
+                        <div><dt>Deal</dt><dd>{done.OpportunityId}{" "}
+                            <a href={recordLink("vn_opportunity", done.OpportunityId)} target="_blank" rel="noopener noreferrer">Open the deal</a>
+                        </dd></div>
                         <div><dt>Company</dt><dd>{done.AccountId}</dd></div>
                         <div><dt>Person</dt><dd>{done.ContactId}</dd></div>
                         <div><dt>Reference</dt><dd>{done.CorrelationId}</dd></div>
